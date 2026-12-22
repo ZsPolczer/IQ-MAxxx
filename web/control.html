@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+  <title>ZOMI // IQ MAXXING Control</title>
+  <link rel="stylesheet" href="/static/css/control.css" />
+</head>
+<body>
+  <main class="control">
+    <header class="control-head">
+      <div>
+        <div class="eyebrow">OPERATOR CONSOLE</div>
+        <h1>ZOMI <span>/ IQ MAXXING</span></h1>
+      </div>
+      <div class="head-right">
+        <a href="/quiz" target="_blank" rel="noreferrer">Stream view ↗</a>
+        <span id="conn" class="conn">CONNECTING</span>
+      </div>
+    </header>
+
+    <section class="kill-zone">
+      <button id="kill" class="kill">■ EMERGENCY STOP <kbd>K</kbd></button>
+      <p>Halts the quiz immediately and puts it in safe mode. Press Reset to continue.</p>
+    </section>
+
+    <section class="grid">
+      <div class="card status-card">
+        <div class="card-title">QUIZ STATUS</div>
+        <div class="kv"><span>State</span><strong id="state">--</strong></div>
+        <div class="kv"><span>Round</span><strong id="round">--</strong></div>
+        <div class="kv"><span>Round type</span><strong id="round-type">--</strong></div>
+        <div class="kv"><span>Category</span><strong id="category">--</strong></div>
+        <div class="kv"><span>Answers</span><strong id="answers">0</strong></div>
+        <div class="kv"><span>Players</span><strong id="players">0</strong></div>
+        <div class="kv"><span>Top score</span><strong id="top">--</strong></div>
+        <div class="kv"><span>Correct option</span><strong id="correct">--</strong></div>
+        <div class="kv"><span>Bridge</span><strong id="bridge">--</strong></div>
+        <div class="kv"><span>Chat source</span><strong id="mode">--</strong></div>
+      </div>
+
+      <div class="card controls-card">
+        <div class="card-title">ROUND CONTROL</div>
+        <div class="button-row">
+          <button id="start">▶ Start / Next</button>
+          <button id="pause">⏸ Pause</button>
+          <button id="resume">⏵ Resume</button>
+          <button id="skip">⏭ Reveal / Skip</button>
+          <button id="reset" class="warn">↺ Reset session</button>
+        </div>
+        <div class="card-title spaced">CURRENT QUESTION</div>
+        <div id="question" class="question">No question yet.</div>
+        <div class="card-title spaced">LATEST NOTICE</div>
+        <div id="notice" class="notice">—</div>
+      </div>
+
+      <div class="card" id="quiz-card">
+        <div class="card-title">LEADERBOARD (FICTIONAL IQ)</div>
+        <div id="board" class="question">No players yet.</div>
+        <p class="hint">Viewers answer in chat with <code>!1</code>–<code>!4</code> or <code>!a</code>–<code>!d</code>. The first answer from each viewer counts. Quick answer buttons send a test answer as a new mock player.</p>
+      </div>
+
+      <div class="card forms-card">
+        <div class="card-title">MOCK VIEWER / TEST BRIDGE</div>
+        <form id="comment-form" class="form">
+          <div class="row">
+            <label>User<input id="c-user" value="mock_viewer" /></label>
+            <label>Name<input id="c-name" value="Mock Viewer" /></label>
+          </div>
+          <label>Answer comment<input id="c-text" placeholder="!1" /></label>
+          <button type="submit">Send comment</button>
+        </form>
+        <div class="divider"></div>
+        <div class="quick">
+          <span id="quick-label">Quick answer:</span>
+          <button data-answer="1">!1</button>
+          <button data-answer="2">!2</button>
+          <button data-answer="3">!3</button>
+          <button data-answer="4">!4</button>
+        </div>
+        <p class="hint">Quick buttons send answers as a new mock player each time. Only works while a question is live.</p>
+      </div>
+
+      <div class="card config-card">
+        <div class="card-title">ACCESS</div>
+        <label class="token-label">Control token
+          <input id="token" type="password" placeholder="empty = localhost only" />
+        </label>
+        <div class="button-row">
+          <button id="save-token">Save token</button>
+          <button id="clear-token">Clear</button>
+        </div>
+        <p class="hint">
+          If <code>server.control_token</code> is set in <code>config/show.yaml</code>,
+          enter it here. Access is localhost-only otherwise.
+        </p>
+        <div class="card-title spaced">HOTKEYS</div>
+        <p class="hint"><kbd>1</kbd>–<kbd>4</kbd> quick answer &nbsp;·&nbsp; <kbd>Q</kbd> answer box &nbsp;·&nbsp; <kbd>S</kbd> reveal / next &nbsp;·&nbsp; <kbd>K</kbd> stop</p>
+      </div>
+    </section>
+
+    <footer class="control-foot">
+      <span>Fictional IQ ranges. Not a real IQ test. Just for fun.</span>
+      <span id="last-update">no state yet</span>
+    </footer>
+  </main>
+
+  <script type="module" src="/static/js/control.js"></script>
+</body>
+</html>

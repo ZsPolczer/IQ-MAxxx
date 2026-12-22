@@ -1,0 +1,6 @@
+# Real TikTok LIVE chat bridge. Unofficial, AGPL-3.0; review before distribution.
+# Signing uses a third-party provider (Euler Stream) with free community limits.
+TikTokLive>=7.0.1
+
+# Optional TikFinity Desktop bridge (bridge.mode: tikfinity, local WebSocket).
+websockets>=13

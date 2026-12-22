@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+  <title>ZOMI // IQ MAXXING</title>
+  <link rel="stylesheet" href="/static/css/quiz.css?v=20261250" />
+</head>
+<body>
+  <div id="app" data-state="boot" data-phase="">
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="live-dot" aria-hidden="true"></span>
+        <div class="brand-name">ZOMI <span class="brand-tag">IQ MAXXING</span></div>
+      </div>
+      <div class="top-stats">
+        <div class="stat"><span class="stat-label">ROUND</span><span id="round-id">--</span></div>
+        <div class="stat"><span class="stat-label">PLAYERS</span><span id="player-count">0</span></div>
+      </div>
+      <div class="status-pill" id="status-pill" data-kind="waiting">BOOTING</div>
+    </header>
+
+    <main class="stage">
+      <section class="question-card" id="question-card">
+        <div class="question-head">
+          <div class="head-left">
+            <span class="category-chip" id="category-chip" hidden>
+              <span id="category-emoji">🧠</span>
+              <span id="category-label">WAITING</span>
+            </span>
+            <span class="boss-chip" id="boss-chip" hidden>⚡ BOSS ROUND · ×<span id="boss-mult">2</span> POINTS</span>
+          </div>
+          <div class="timer-ring" id="timer-ring" aria-label="Round timer">
+            <svg class="timer-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="timer-track" cx="50" cy="50" r="42" />
+              <circle class="timer-fill" id="timer-ring-fill" cx="50" cy="50" r="42" />
+            </svg>
+            <div class="timer-inner"><span id="timer">--</span></div>
+          </div>
+        </div>
+        <div class="prompt" id="prompt">Get ready...</div>
+        <figure class="figure" id="figure" hidden></figure>
+        <div class="options" id="options"></div>
+      </section>
+
+      <section class="answer-strip" id="answer-strip">
+        <div class="answer-count"><b id="answers-count">0</b> answers</div>
+        <div class="answer-names" id="answer-names">Type <b>!1</b>–<b>!4</b> in chat to answer.</div>
+      </section>
+
+      <section class="result-card" id="result-card" hidden>
+        <div class="result-head">
+          <span class="result-kicker" id="result-kicker">CORRECT ANSWER</span>
+          <span class="result-answer" id="result-answer"></span>
+        </div>
+        <div class="result-explain" id="result-explain"></div>
+        <div class="result-awards" id="result-awards"></div>
+      </section>
+
+      <section class="leaderboard" id="leaderboard">
+        <div class="board-head">
+          <span class="board-title">🏆 LEADERBOARD</span>
+          <span class="board-sub">FICTIONAL IQ · FOR FUN</span>
+        </div>
+        <div class="board-rows" id="board-rows">
+          <div class="board-empty">No scores yet. Be the first on the board!</div>
+        </div>
+        <div class="alltime" id="alltime" hidden></div>
+      </section>
+
+      <div class="hint-bar">
+        <span class="hint-chip"><b>!1</b> <b>!2</b> <b>!3</b> <b>!4</b> answer</span>
+        <span class="hint-chip"><b>!a</b>–<b>!d</b> also work</span>
+        <span class="hint-chip">first answer counts</span>
+      </div>
+
+      <div class="notice" id="notice" role="status"></div>
+      <div class="mock-banner" id="mock-banner" hidden>MOCK MODE · send test comments from /control</div>
+
+      <footer class="footer">
+        <span>FICTIONAL IQ BANDS · JUST FOR FUN · NOT A REAL TEST</span>
+        <span id="connection" class="connection">CONNECTING</span>
+      </footer>
+    </main>
+
+    <div class="emergency-overlay" id="emergency-overlay" aria-hidden="true">
+      <div class="emergency-card">
+        <div class="emergency-kicker">EMERGENCY STOP</div>
+        <div class="emergency-title">SAFE MODE</div>
+        <div class="emergency-text">Quiz halted. The host must reset the show.</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/static/js/quiz.js?v=20261250"></script>
+</body>
+</html>

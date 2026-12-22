@@ -1,0 +1,38 @@
+# ZOMI // IQ MAXXING configuration.
+# The quiz is a game for fun. IQ ranges are fictional, not a real test.
+
+bridge:
+  # mock: local only (test answers come from /control)
+  # tiktok: read your LIVE chat via TikTokLive (needs requirements-optional.txt)
+  # tikfinity: read chat from TikFinity Desktop's local Event API WebSocket
+  mode: tiktok
+  tiktok_unique_id: "@zombimate"
+  # Used only when mode is tikfinity. Keep TikFinity Desktop open on this PC
+  # with its Event API / WebSocket server enabled.
+  tikfinity_ws_url: "ws://127.0.0.1:21213/"
+  tikfinity_reconnect_seconds: 5
+
+quiz:
+  # Countdown for each question, then how long the answer stays on screen.
+  question_seconds: 10
+  result_seconds: 6
+  # Every Nth question is a boss round (double points). 0 turns boss rounds off.
+  boss_every: 10
+  boss_multiplier: 2
+  base_points: 10
+  streak_bonus: 5
+  streak_threshold: 3
+  # Speed bonus by answer time, as fractions of the question timer:
+  # first 15% -> +3, first 35% -> +2, first 60% -> +1.
+  speed_bonus: [3, 2, 1]
+  speed_windows: [0.15, 0.35, 0.60]
+  leaderboard_size: 10
+
+server:
+  host: 127.0.0.1
+  port: 8789
+  # Leave empty for localhost-only control. If you expose the control panel on
+  # a LAN, set a long random token and enter it in /control.
+  control_token: ""
+  auto_start: true
+  log_dir: runs
