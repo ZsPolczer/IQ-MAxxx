@@ -1,4 +1,4 @@
-"""FastAPI server for ZOMI // IQ MAXXING."""
+"""FastAPI server for ZOMI // IQ MOG."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from contextlib import asynccontextmanager
 from logging.handlers import RotatingFileHandler
 
 from fastapi import FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from .bridge.base import Bridge
@@ -23,6 +23,7 @@ from .bridge.tiktok import TikTokBridge
 from .config import LIVE_ROOT, load_show, public_quiz_config
 from .events import ChatEvent
 from .quiz import QuizManager
+from .spotify import SpotifyNowPlaying
 
 LOGGER = logging.getLogger("live.app")
 WEB_DIR = LIVE_ROOT / "web"
@@ -108,6 +109,22 @@ def _make_bridge(show: dict, publish, force_mock: bool = False) -> Bridge:
     return MockBridge(bridge_cfg, publish)
 
 
+def _spotify_status(app_state) -> dict:
+    tracker = getattr(app_state, "spotify", None)
+    if tracker is None:
+        return {
+            "enabled": False,
+            "configured": False,
+            "connected": False,
+            "redirect_uri": "",
+            "poll_seconds": 0,
+            "error": None,
+            "track": None,
+            "last_fetch_ok": None,
+        }
+    return tracker.status()
+
+
 def _require_control(request: Request, show: dict) -> None:
     token = str(show.get("server", {}).get("control_token", "") or "")
     if token:
@@ -127,7 +144,7 @@ def _require_control(request: Request, show: dict) -> None:
 async def lifespan(app: FastAPI):
     show = load_show()
     setup_logging(show)
-    LOGGER.info("starting IQ MAXXING quiz server")
+    LOGGER.info("starting IQ MOG quiz server")
 
     manager = ConnectionManager()
     event_queue: asyncio.Queue[ChatEvent] = asyncio.Queue(maxsize=500)
@@ -156,11 +173,17 @@ async def lifespan(app: FastAPI):
             None if mock_mode else (LIVE_ROOT / "runs" / "quiz_alltime.json")
         ),
     )
+    spotify = SpotifyNowPlaying(
+        show.get("spotify", {}) or {},
+        token_path=LIVE_ROOT / "runs" / "spotify_token.json",
+        on_track=rounds.set_spotify_track,
+    )
 
     app.state.show = show
     app.state.manager = manager
     app.state.rounds = rounds
     app.state.bridge = bridge
+    app.state.spotify = spotify
     app.state.mock_mode = mock_mode
     app.state.quiz_mode = True
 
@@ -190,14 +213,20 @@ async def lifespan(app: FastAPI):
         except Exception:
             LOGGER.exception("mock bridge failed")
 
+    spotify.start()
+
     if bool((show.get("server") or {}).get("auto_start", True)):
         await rounds.start()
 
     try:
         yield
     finally:
-        LOGGER.info("shutting down IQ MAXXING quiz server")
+        LOGGER.info("shutting down IQ MOG quiz server")
         consumer_task.cancel()
+        try:
+            await spotify.stop()
+        except Exception:
+            LOGGER.exception("spotify stop failed")
         try:
             await bridge.stop()
         except Exception:
@@ -208,7 +237,7 @@ async def lifespan(app: FastAPI):
             LOGGER.exception("quiz kill failed")
 
 
-app = FastAPI(title="ZOMI IQ MAXXING", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="ZOMI IQ MOG", version="0.1.0", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=WEB_DIR), name="static")
 
 
@@ -253,6 +282,52 @@ async def config(request: Request):
 async def state(request: Request):
     rounds: QuizManager = request.app.state.rounds
     return {"state": rounds.state_dict()}
+
+
+@app.get("/api/spotify/status")
+async def spotify_status(request: Request):
+    return _spotify_status(request.app.state)
+
+
+@app.get("/api/spotify/login")
+async def spotify_login(request: Request):
+    spotify = getattr(request.app.state, "spotify", None)
+    if spotify is None or not spotify.enabled:
+        raise HTTPException(
+            status_code=404, detail="Spotify is disabled in config/show.yaml"
+        )
+    try:
+        url = spotify.login_url()
+    except RuntimeError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    return RedirectResponse(url)
+
+
+@app.get("/api/spotify/callback")
+async def spotify_callback(
+    request: Request, code: str = "", state: str = "", error: str = ""
+):
+    spotify = getattr(request.app.state, "spotify", None)
+    if spotify is None or not spotify.enabled:
+        raise HTTPException(
+            status_code=404, detail="Spotify is disabled in config/show.yaml"
+        )
+    try:
+        await spotify.handle_callback(code, state, error)
+    except Exception as exc:
+        LOGGER.warning("Spotify callback failed: %s", exc)
+        return RedirectResponse("/control?spotify=error")
+    return RedirectResponse("/control?spotify=connected")
+
+
+@app.post("/api/spotify/disconnect")
+async def spotify_disconnect(request: Request):
+    _require_control(request, request.app.state.show)
+    spotify = getattr(request.app.state, "spotify", None)
+    if spotify is None:
+        raise HTTPException(status_code=404, detail="Spotify is not available")
+    await spotify.logout()
+    return {"ok": True, "spotify": spotify.status()}
 
 
 @app.post("/api/control/{action}")
@@ -308,6 +383,7 @@ async def websocket_endpoint(ws: WebSocket):
                         "bridge": app.state.bridge.status(),
                         "mock_mode": bool(getattr(app.state, "mock_mode", False)),
                         "quiz_mode": True,
+                        "spotify": _spotify_status(app.state),
                     },
                 },
                 ensure_ascii=False,

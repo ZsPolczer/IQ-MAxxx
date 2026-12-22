@@ -21,7 +21,7 @@ def test_quiz_app_mock_flow(monkeypatch):
     with TestClient(app) as client:
         page = client.get("/")
         assert page.status_code == 200
-        assert "IQ MAXXING" in page.text
+        assert "IQ MOG" in page.text
         assert client.get("/quiz").status_code == 200
         assert client.get("/static/css/quiz.css").status_code == 200
         assert client.get("/static/js/quiz.js").status_code == 200

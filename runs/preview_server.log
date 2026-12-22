@@ -1,0 +1,160 @@
+INFO:     Started server process [34528]
+INFO:     Waiting for application startup.
+2026-12-22 16:49:29,217 INFO live.app: starting IQ MOG quiz server
+2026-12-22 16:49:29,218 INFO live.quiz: quiz round 1 (odd): Which one is the odd one out? Mercury, Venus, Earth, Titan
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8789 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59400 - "GET /quiz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50945 - "GET /static/js/quiz.js?v=20261260 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:59400 - "GET /static/css/quiz.css?v=20261260 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50577 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53139 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50578 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50579 - "POST /api/control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50580 - "POST /api/control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59400 - "GET /quiz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59400 - "GET /static/css/quiz.css?v=20261260 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57878 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:56617 - "GET /quiz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52788 - "GET /static/js/quiz.js?v=20261260 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56617 - "GET /static/css/quiz.css?v=20261260 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59309 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50690 - "GET /static/favicon.svg HTTP/1.1" 200 OK
+2026-12-22 16:49:35,237 INFO live.quiz: quiz round 1 (matrix): Find the missing tile in the pattern.
+INFO:     127.0.0.1:61288 - "POST /api/control/start HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61289 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56143 - "GET /quiz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52755 - "GET /static/js/quiz.js?v=20261260 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56143 - "GET /static/css/quiz.css?v=20261260 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55327 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62660 - "GET /static/favicon.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57204 - "POST /api/control/skip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58279 - "GET /quiz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58279 - "GET /static/css/quiz.css?v=20261260 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64155 - "GET /static/js/quiz.js?v=20261260 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58985 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58217 - "GET /static/favicon.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57516 - "GET /api/state HTTP/1.1" 200 OK
+2026-12-22 16:49:38,745 INFO live.quiz: quiz round 2 (logic): No reptiles are mammals. All snakes are reptiles. Which must be true?
+INFO:     127.0.0.1:57517 - "POST /api/control/skip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57518 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57519 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57520 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57521 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57522 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57523 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57524 - "POST /api/control/skip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57525 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57526 - "GET /api/state HTTP/1.1" 200 OK
+2026-12-22 16:49:39,482 INFO live.quiz: quiz round 3 (sequence): 30, 43, 33, 46, 36, ?
+INFO:     127.0.0.1:57527 - "POST /api/control/skip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57528 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57529 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57530 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57531 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57532 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57533 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57534 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57535 - "POST /api/control/skip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57536 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57537 - "GET /api/state HTTP/1.1" 200 OK
+2026-12-22 16:49:40,242 INFO live.quiz: quiz round 4 (spatial): Which letter looks exactly the same in a mirror?
+INFO:     127.0.0.1:57538 - "POST /api/control/skip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57540 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57541 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57542 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57543 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57544 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57545 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57546 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57548 - "POST /api/control/skip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57549 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57551 - "GET /api/state HTTP/1.1" 200 OK
+2026-12-22 16:49:40,961 INFO live.quiz: quiz round 5 (math): 56 ÷ 7 = ?
+INFO:     127.0.0.1:57552 - "POST /api/control/skip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57553 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57554 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57555 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57556 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57557 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57558 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57559 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57560 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57561 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57562 - "POST /api/control/skip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57563 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57564 - "GET /api/state HTTP/1.1" 200 OK
+2026-12-22 16:49:41,718 INFO live.quiz: quiz round 6 (logic): Today is Thursday. What day of the week will it be 100 days from now?
+INFO:     127.0.0.1:57565 - "POST /api/control/skip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57566 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57567 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57568 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57569 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57570 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57571 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57572 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57573 - "POST /api/control/skip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57574 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52674 - "GET /quiz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53613 - "GET /static/js/quiz.js?v=20261260 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52674 - "GET /static/css/quiz.css?v=20261260 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51618 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62381 - "GET /static/favicon.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62382 - "POST /api/control/pause HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62383 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62384 - "POST /api/control/resume HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62385 - "GET /api/state HTTP/1.1" 200 OK
+2026-12-22 16:49:44,315 INFO live.quiz: quiz round 7 (odd): Which number does not belong? 16, 25, 36, 42
+INFO:     127.0.0.1:62386 - "POST /api/control/skip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62387 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62388 - "POST /api/control/skip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62389 - "GET /api/state HTTP/1.1" 200 OK
+2026-12-22 16:49:44,637 INFO live.quiz: quiz round 8 (matrix): Find the missing tile in the pattern.
+INFO:     127.0.0.1:62390 - "POST /api/control/skip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62391 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62392 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62393 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52963 - "GET /quiz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52963 - "GET /static/css/quiz.css?v=20261260 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62406 - "GET /static/js/quiz.js?v=20261260 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54175 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54920 - "GET /static/favicon.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51710 - "POST /api/control/skip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51711 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65267 - "GET /quiz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65267 - "GET /static/css/quiz.css?v=20261260 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58094 - "GET /static/js/quiz.js?v=20261260 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64265 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:57599 - "GET /static/favicon.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57601 - "GET /api/state HTTP/1.1" 200 OK
+2026-12-22 16:49:48,808 INFO live.quiz: quiz round 9 (sequence): 15, 25, 35, 45, 55, ?
+INFO:     127.0.0.1:57602 - "POST /api/control/skip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57603 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57604 - "POST /api/control/skip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57606 - "GET /api/state HTTP/1.1" 200 OK
+2026-12-22 16:49:49,117 INFO live.quiz: quiz round 10 (spatial, boss): Every square on the border is shaded. How many squares stay unshaded?
+INFO:     127.0.0.1:57607 - "POST /api/control/skip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57608 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57609 - "POST /api/mock/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51063 - "GET /quiz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51063 - "GET /static/css/quiz.css?v=20261260 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50060 - "GET /static/js/quiz.js?v=20261260 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60022 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62735 - "GET /static/favicon.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53869 - "GET /control HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49767 - "GET /static/js/control.js?v=20261260 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53869 - "GET /static/css/control.css?v=20261260 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62288 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53869 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62904 - "GET /static/favicon.svg HTTP/1.1" 200 OK

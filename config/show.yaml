@@ -1,4 +1,4 @@
-# ZOMI // IQ MAXXING configuration.
+# ZOMI // IQ MOG configuration.
 # The quiz is a game for fun. IQ ranges are fictional, not a real test.
 
 bridge:
@@ -14,7 +14,7 @@ bridge:
 
 quiz:
   # Countdown for each question, then how long the answer stays on screen.
-  question_seconds: 10
+  question_seconds: 20
   result_seconds: 6
   # Every Nth question is a boss round (double points). 0 turns boss rounds off.
   boss_every: 10
@@ -27,6 +27,20 @@ quiz:
   speed_bonus: [3, 2, 1]
   speed_windows: [0.15, 0.35, 0.60]
   leaderboard_size: 10
+
+# Spotify now-playing mirror. Play music in your own Spotify app or device.
+# The stream overlay shows a "NOW PLAYING" notification with the current song.
+# Setup: add the redirect URI below to your app at
+# https://developer.spotify.com/dashboard, restart the quiz, then click
+# "Connect Spotify" on the operator panel (/control).
+# Song requests are not included. The scopes are read-only.
+spotify:
+  enabled: true
+  # You can also set the SPOTIFY_CLIENT_ID environment variable.
+  client_id: "a239657e416f4485bad59ca6b377624e"
+  redirect_uri: "http://127.0.0.1:8789/api/spotify/callback"
+  poll_seconds: 4
+  scopes: "user-read-currently-playing user-read-playback-state"
 
 server:
   host: 127.0.0.1

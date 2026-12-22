@@ -37,6 +37,30 @@ Set your TikTok handle under `bridge.tiktok_unique_id` in
 `config/show.yaml`. `bridge.mode` can be `tiktok`, `tikfinity`, or `mock`.
 `ZOMI_MOCK=1` (used by the mock run scripts) always forces mock chat.
 
+## Spotify now playing (optional)
+
+The stream overlay can show a phone-style **SPOTIFY · NOW PLAYING** notification
+with the song you are playing in your own Spotify app or device. It shows the
+cover, title, artist, and album, stays for 9 seconds, and drops in again when
+the song changes. **Song requests are not included**; `!song` is ignored.
+
+1. Open <https://developer.spotify.com/dashboard> and create a free app.
+2. Add this redirect URI exactly: `http://127.0.0.1:8789/api/spotify/callback`.
+3. Put the app's Client ID in `spotify.client_id` in `config/show.yaml` (or set
+   `SPOTIFY_CLIENT_ID`). The included config already has a Client ID; add the
+   new redirect URI to that app before you connect.
+4. Start the quiz, open <http://127.0.0.1:8789/control>, and click
+   **Connect Spotify**. Log in with your Spotify account.
+5. Play music in your own Spotify app or device. The overlay shows the current
+   song whenever it changes. Use **Disconnect** on `/control` to remove the
+   saved login.
+
+Spotify audio plays in your Spotify app/device, not in the browser. Capture that
+audio in OBS with desktop audio. The connection is read-only: it asks only for
+`user-read-currently-playing user-read-playback-state`, so it cannot start songs
+or change volume. Login tokens are stored in `runs/spotify_token.json` and are
+excluded by `.gitignore`.
+
 ## How a round works
 
 1. A question appears with four options: `!1` `!2` `!3` `!4` (or `!a` `!b`
@@ -59,7 +83,7 @@ Set your TikTok handle under `bridge.tiktok_unique_id` in
 ## Controls
 
 - Operator panel: **Start / Next**, **Pause**, **Resume**, **Reveal / Skip**,
-  **Reset session**, **EMERGENCY STOP**.
+  **Reset session**, **EMERGENCY STOP**, and **Connect / Disconnect Spotify**.
 - Mock chat: type a comment or use the **Quick answer** buttons (`!1`–`!4`).
   Each quick answer counts as a new mock player.
 - Hotkeys on `/control`: `1`–`4` quick answer, `Q` focus the answer box,
@@ -81,6 +105,11 @@ Set your TikTok handle under `bridge.tiktok_unique_id` in
 | `quiz.speed_bonus` | Speed bonus for the three time brackets (default `[3, 2, 1]`) |
 | `quiz.speed_windows` | Time bracket limits as fractions of the timer (default `[0.15, 0.35, 0.60]`) |
 | `quiz.leaderboard_size` | Rows on the session leaderboard (default 10) |
+| `spotify.enabled` | Enable the Spotify now-playing mirror (default `true`) |
+| `spotify.client_id` | Spotify app Client ID; empty shows setup help on `/control` |
+| `spotify.redirect_uri` | Must match the redirect URI in your Spotify app (default `http://127.0.0.1:8789/api/spotify/callback`) |
+| `spotify.poll_seconds` | How often to check the current Spotify track (default 4 s) |
+| `spotify.scopes` | Read-only Spotify permissions (default `user-read-currently-playing user-read-playback-state`) |
 | `server.port` | Server port (default 8789) |
 | `server.control_token` | Empty = localhost-only control panel |
 | `server.auto_start` | Start the first question automatically |
@@ -106,6 +135,7 @@ IQ-MAxxing/
 │   ├── app.py             # FastAPI + WebSocket + REST + static files
 │   ├── quiz.py            # quiz rounds, scoring, leaderboard, fake IQ
 │   ├── quiz_bank.py       # math/sequence generators + curated items
+│   ├── spotify.py         # read-only Spotify login + now-playing poller
 │   ├── events.py          # ChatEvent
 │   ├── config.py          # YAML loading
 │   └── bridge/            # mock, TikTok LIVE, and TikFinity adapters

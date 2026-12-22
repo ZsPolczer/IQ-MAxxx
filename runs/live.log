@@ -1,0 +1,429 @@
+2026-12-22 16:23:44,144 INFO live.app: starting IQ MAXXING quiz server
+2026-12-22 16:23:44,145 INFO live.quiz: quiz round 1 (logic): No reptiles are mammals. All snakes are reptiles. Which must be true?
+2026-12-22 16:24:00,135 INFO live.quiz: quiz round 2 (sequence): 1, 13, 25, 37, 49, ?
+2026-12-22 16:24:16,148 INFO live.quiz: quiz round 3 (spatial): Which shape has exactly 3 corners?
+2026-12-22 16:24:32,190 INFO live.quiz: quiz round 4 (math): 23 + ? = 56
+2026-12-22 16:24:48,179 INFO live.quiz: quiz round 5 (odd): Which one is the odd one out? Apple, Banana, Carrot, Cherry
+2026-12-22 16:25:04,219 INFO live.quiz: quiz round 6 (math): 44 ÷ 11 = ?
+2026-12-22 16:25:20,249 INFO live.quiz: quiz round 7 (spatial): The arrow turns 90° clockwise in each frame. Which arrow comes next?
+2026-12-22 16:25:36,282 INFO live.quiz: quiz round 8 (logic): All cats are animals. Some animals are black. Which must be true?
+2026-12-22 16:25:42,560 INFO live.app: starting IQ MAXXING quiz server
+2026-12-22 16:25:42,561 INFO live.quiz: quiz round 1 (spatial): The arrow turns 90° clockwise in each frame. Which arrow comes next?
+2026-12-22 16:25:42,619 INFO live.quiz: quiz round 2 (sequence): 18, 22, 19, 23, 20, ?
+2026-12-22 16:25:42,644 INFO live.app: shutting down IQ MAXXING quiz server
+2026-12-22 16:25:52,302 INFO live.quiz: quiz round 9 (sequence): 13, 19, 25, 31, 37, ?
+2026-12-22 16:26:08,290 INFO live.quiz: quiz round 10 (odd, boss): Which number does not belong? 11, 13, 17, 21
+2026-12-22 16:26:24,309 INFO live.quiz: quiz round 11 (spatial): How many small squares are still empty?
+2026-12-22 16:26:40,348 INFO live.quiz: quiz round 12 (odd): Which one is the odd one out? Violin, Guitar, Cello, Trumpet
+2026-12-22 16:26:56,354 INFO live.quiz: quiz round 13 (logic): If today is Wednesday, what day was it 3 days ago?
+2026-12-22 16:27:12,377 INFO live.quiz: quiz round 14 (sequence): 5, 12, 19, 26, 33, ?
+2026-12-22 16:27:28,404 INFO live.quiz: quiz round 15 (math): 8 × 6 = ?
+2026-12-22 16:27:44,441 INFO live.quiz: quiz round 16 (sequence): 9, 15, 14, 20, 19, ?
+2026-12-22 16:28:00,451 INFO live.quiz: quiz round 17 (odd): Which one is the odd one out? Red, Blue, Green, Heavy
+2026-12-22 16:28:16,491 INFO live.quiz: quiz round 18 (spatial): A square is cut in half by one straight line through its middle. Which two shapes do you get?
+2026-12-22 16:28:32,493 INFO live.quiz: quiz round 19 (logic): On a shelf, A is left of B. C is right of B. D is left of A. Which one is leftmost?
+2026-12-22 16:28:48,534 INFO live.quiz: quiz round 20 (math, boss): 6 × 9 + 12 = ?
+2026-12-22 16:29:04,554 INFO live.quiz: quiz round 21 (logic): You are in a race and you pass the person in second place. What place are you in now?
+2026-12-22 16:29:20,583 INFO live.quiz: quiz round 22 (spatial): Which letter looks exactly the same in a mirror?
+2026-12-22 16:29:36,590 INFO live.quiz: quiz round 23 (odd): Which number does not belong? 2, 4, 8, 9
+2026-12-22 16:29:52,622 INFO live.quiz: quiz round 24 (sequence): 6, 13, 9, 16, 12, ?
+2026-12-22 16:30:08,647 INFO live.quiz: quiz round 25 (math): 13 + ? = 37
+2026-12-22 16:30:24,650 INFO live.quiz: quiz round 26 (spatial): How many triangles are in this figure?
+2026-12-22 16:30:40,679 INFO live.quiz: quiz round 27 (logic): Mia is older than Leo. Leo is older than Ava. Ava is older than Sam. Who is the oldest?
+2026-12-22 16:30:56,697 INFO live.quiz: quiz round 28 (sequence): 4, 16, 64, 256, ?
+2026-12-22 16:31:12,739 INFO live.quiz: quiz round 29 (odd): Which number does not belong? 3, 5, 7, 9
+2026-12-22 16:31:28,753 INFO live.quiz: quiz round 30 (math, boss): What is 4² ?
+2026-12-22 16:31:44,771 INFO live.quiz: quiz round 31 (odd): Which one is the odd one out? Dog, Cat, Rabbit, Wolf
+2026-12-22 16:32:00,761 INFO live.quiz: quiz round 32 (math): 77 − 28 = ?
+2026-12-22 16:32:16,775 INFO live.quiz: quiz round 33 (spatial): This arrow points right. Which way does it point after a half turn (180°)?
+2026-12-22 16:32:32,791 INFO live.quiz: quiz round 34 (sequence): 4, 12, 20, 28, 36, ?
+2026-12-22 16:32:48,834 INFO live.quiz: quiz round 35 (logic): Tom is taller than Ana. Ana is taller than Ben. Who is the shortest?
+2026-12-22 16:33:04,852 INFO live.quiz: quiz round 36 (math): 9 + ? = 41
+2026-12-22 16:33:20,873 INFO live.quiz: quiz round 37 (sequence): 4, 8, 12, 16, 20, ?
+2026-12-22 16:33:36,899 INFO live.quiz: quiz round 38 (logic): No reptiles are mammals. All snakes are reptiles. Which must be true?
+2026-12-22 16:33:52,941 INFO live.quiz: quiz round 39 (odd): Which one is the odd one out? Apple, Banana, Carrot, Cherry
+2026-12-22 16:34:08,970 INFO live.quiz: quiz round 40 (spatial, boss): A 3×3×3 cube is painted on the outside, then cut into 27 small cubes. How many small cubes have exactly 3 painted faces?
+2026-12-22 16:34:24,985 INFO live.quiz: quiz round 41 (math): 8 × 4 = ?
+2026-12-22 16:34:40,980 INFO live.quiz: quiz round 42 (odd): Which one is the odd one out? Square, Circle, Triangle, Cube
+2026-12-22 16:34:57,002 INFO live.quiz: quiz round 43 (spatial): How many small squares are still empty?
+2026-12-22 16:35:13,002 INFO live.quiz: quiz round 44 (sequence): 13, 19, 25, 31, 37, ?
+2026-12-22 16:35:29,026 INFO live.quiz: quiz round 45 (logic): If today is Wednesday, what day was it 3 days ago?
+2026-12-22 16:35:45,046 INFO live.quiz: quiz round 46 (math): 8 × 5 = ?
+2026-12-22 16:36:01,072 INFO live.quiz: quiz round 47 (sequence): 19, 27, 26, 34, 33, ?
+2026-12-22 16:36:17,098 INFO live.quiz: quiz round 48 (odd): Which one is the odd one out? Violin, Guitar, Cello, Trumpet
+2026-12-22 16:36:27,312 INFO live.app: starting IQ MOG quiz server
+2026-12-22 16:36:27,312 INFO live.quiz: quiz round 1 (odd): Which number does not belong? 16, 25, 36, 42
+2026-12-22 16:36:27,319 INFO live.app: shutting down IQ MOG quiz server
+2026-12-22 16:36:33,126 INFO live.quiz: quiz round 49 (spatial): How many squares are shaded?
+2026-12-22 16:36:49,127 INFO live.quiz: quiz round 50 (logic, boss): A farmer has 17 sheep. All but 9 run away. How many are left?
+2026-12-22 16:37:05,144 INFO live.quiz: quiz round 51 (sequence): 1, 12, 23, 34, 45, ?
+2026-12-22 16:37:21,153 INFO live.quiz: quiz round 52 (odd): Which one is the odd one out? Red, Blue, Green, Heavy
+2026-12-22 16:37:37,192 INFO live.quiz: quiz round 53 (logic): On a shelf, A is left of B. C is right of B. D is left of A. Which one is leftmost?
+2026-12-22 16:37:53,188 INFO live.quiz: quiz round 54 (math): 76 − 56 = ?
+2026-12-22 16:38:09,195 INFO live.quiz: quiz round 55 (spatial): Which shape has exactly 3 corners?
+2026-12-22 16:38:25,236 INFO live.quiz: quiz round 56 (odd): Which number does not belong? 2, 4, 8, 9
+2026-12-22 16:38:41,237 INFO live.quiz: quiz round 57 (spatial): A square is cut in half by one straight line through its middle. Which two shapes do you get?
+2026-12-22 16:38:57,267 INFO live.quiz: quiz round 58 (sequence): 2, 4, 8, 16, ?
+2026-12-22 16:39:13,268 INFO live.quiz: quiz round 59 (math): 9 × 5 = ?
+2026-12-22 16:39:29,290 INFO live.quiz: quiz round 60 (logic, boss): A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost?
+2026-12-22 16:39:45,320 INFO live.quiz: quiz round 61 (sequence): 15, 24, 17, 26, 19, ?
+2026-12-22 16:40:01,355 INFO live.quiz: quiz round 62 (logic): You are in a race and you pass the person in second place. What place are you in now?
+2026-12-22 16:40:17,356 INFO live.quiz: quiz round 63 (math): 28 + 47 = ?
+2026-12-22 16:40:33,368 INFO live.quiz: quiz round 64 (odd): Which one is the odd one out? Dog, Cat, Rabbit, Wolf
+2026-12-22 16:40:49,392 INFO live.quiz: quiz round 65 (spatial): How many triangles are in this figure?
+2026-12-22 16:41:05,397 INFO live.quiz: quiz round 66 (odd): Which number does not belong? 3, 5, 7, 9
+2026-12-22 16:41:21,418 INFO live.quiz: quiz round 67 (spatial): Which letter looks exactly the same in a mirror?
+2026-12-22 16:41:37,456 INFO live.quiz: quiz round 68 (logic): Tom is taller than Ana. Ana is taller than Ben. Who is the shortest?
+2026-12-22 16:41:53,463 INFO live.quiz: quiz round 69 (sequence): 5, 15, 45, 135, ?
+2026-12-22 16:41:54,342 INFO live.app: starting IQ MOG quiz server
+2026-12-22 16:41:54,343 INFO live.quiz: quiz round 1 (odd): Which month does not belong? January, March, June, July
+2026-12-22 16:41:54,397 INFO live.quiz: quiz round 2 (matrix): Which option fits the empty cell?
+2026-12-22 16:41:54,420 INFO live.app: shutting down IQ MOG quiz server
+2026-12-22 16:42:09,497 INFO live.quiz: quiz round 70 (math, boss): 6 × 6 + 7 = ?
+2026-12-22 16:42:25,533 INFO live.quiz: quiz round 71 (sequence): 20, 26, 23, 29, 26, ?
+2026-12-22 16:42:38,558 INFO live.app: starting IQ MOG quiz server
+2026-12-22 16:42:38,559 INFO live.quiz: quiz round 1 (logic): A farmer has 17 sheep. All but 9 run away. How many are left?
+2026-12-22 16:42:38,559 INFO live.app: shutting down IQ MOG quiz server
+2026-12-22 16:42:41,560 INFO live.quiz: quiz round 72 (logic): Mia is older than Leo. Leo is older than Ava. Ava is older than Sam. Who is the oldest?
+2026-12-22 16:42:43,441 INFO live.quiz: quiz round 1 (spatial): This arrow points right. Which way does it point after a half turn (180°)?
+2026-12-22 16:42:46,911 INFO live.quiz: quiz round 2 (math): 7 × 7 = ?
+2026-12-22 16:42:47,657 INFO live.quiz: quiz round 3 (odd): Which one is the odd one out? Apple, Banana, Carrot, Cherry
+2026-12-22 16:42:48,436 INFO live.quiz: quiz round 4 (sequence): 2, 6, 18, 54, ?
+2026-12-22 16:42:49,194 INFO live.quiz: quiz round 5 (math): 17 + ? = 32
+2026-12-22 16:42:49,961 INFO live.quiz: quiz round 6 (logic): No reptiles are mammals. All snakes are reptiles. Which must be true?
+2026-12-22 16:44:13,438 INFO live.app: starting IQ MOG quiz server
+2026-12-22 16:44:13,438 INFO live.quiz: quiz round 1 (logic): A snail climbs 3 m up a wall each day and slips 2 m down each night. The wall is 10 m tall. On which day does it reach the top?
+2026-12-22 16:44:39,449 INFO live.quiz: quiz round 2 (odd): Which number does not belong? 121, 144, 169, 150
+2026-12-22 16:45:05,471 INFO live.quiz: quiz round 3 (math): What is 20% of 280?
+2026-12-22 16:45:23,505 INFO live.app: starting IQ MOG quiz server
+2026-12-22 16:45:23,505 INFO live.quiz: quiz round 1 (odd): Which number does not belong? 16, 25, 36, 42
+2026-12-22 16:45:23,559 INFO live.quiz: quiz round 2 (logic): Mia is older than Leo. Leo is older than Ava. Ava is older than Sam. Who is the oldest?
+2026-12-22 16:45:23,581 INFO live.app: shutting down IQ MOG quiz server
+2026-12-22 16:45:27,690 INFO live.app: starting IQ MOG quiz server
+2026-12-22 16:45:27,690 INFO live.quiz: quiz round 1 (spatial): A square sheet is folded in half twice. One hole is punched through all layers. How many holes are in the sheet when it is unfolded?
+2026-12-22 16:45:27,691 INFO live.app: shutting down IQ MOG quiz server
+2026-12-22 16:45:31,486 INFO live.quiz: quiz round 4 (sequence): 21, 28, 35, 42, 49, ?
+2026-12-22 16:45:33,876 INFO live.quiz: quiz round 1 (matrix): Find the missing tile in the pattern.
+2026-12-22 16:45:39,285 INFO live.quiz: quiz round 2 (spatial): How many triangles are in this figure?
+2026-12-22 16:45:40,024 INFO live.quiz: quiz round 3 (logic): Today is Thursday. What day of the week will it be 100 days from now?
+2026-12-22 16:45:40,754 INFO live.quiz: quiz round 4 (sequence): 3, 10, 6, 19, 9, 28, ?
+2026-12-22 16:45:41,534 INFO live.quiz: quiz round 5 (matrix): Which tile completes the matrix?
+2026-12-22 16:45:42,305 INFO live.quiz: quiz round 6 (math): What is the average of 29, 46, and 42?
+2026-12-22 16:47:58,761 INFO live.app: starting IQ MOG quiz server
+2026-12-22 16:47:58,762 INFO live.quiz: quiz round 1 (matrix): Which option fits the empty cell?
+2026-12-22 16:48:04,828 INFO live.quiz: quiz round 1 (sequence): 14, 20, 26, 32, 38, ?
+2026-12-22 16:48:07,565 INFO live.app: starting IQ MOG quiz server
+2026-12-22 16:48:07,566 INFO live.quiz: quiz round 1 (logic): A farmer has 17 sheep. All but 9 run away. How many are left?
+2026-12-22 16:48:07,567 INFO live.app: shutting down IQ MOG quiz server
+2026-12-22 16:48:08,651 INFO live.quiz: quiz round 2 (odd): Which number does not belong? 8, 27, 64, 100
+2026-12-22 16:48:09,425 INFO live.quiz: quiz round 3 (logic): A clock shows exactly 3:00. What is the angle between the hour and minute hands?
+2026-12-22 16:48:10,194 INFO live.quiz: quiz round 4 (spatial): A cube is painted on all faces, then cut into 64 equal small cubes. How many small cubes have exactly 2 painted faces?
+2026-12-22 16:48:10,987 INFO live.quiz: quiz round 5 (math): 60 + ? = 134
+2026-12-22 16:48:11,744 INFO live.quiz: quiz round 6 (odd): Which month does not belong? January, March, June, July
+2026-12-22 16:49:29,217 INFO live.app: starting IQ MOG quiz server
+2026-12-22 16:49:29,218 INFO live.quiz: quiz round 1 (odd): Which one is the odd one out? Mercury, Venus, Earth, Titan
+2026-12-22 16:49:35,237 INFO live.quiz: quiz round 1 (matrix): Find the missing tile in the pattern.
+2026-12-22 16:49:38,745 INFO live.quiz: quiz round 2 (logic): No reptiles are mammals. All snakes are reptiles. Which must be true?
+2026-12-22 16:49:39,482 INFO live.quiz: quiz round 3 (sequence): 30, 43, 33, 46, 36, ?
+2026-12-22 16:49:40,242 INFO live.quiz: quiz round 4 (spatial): Which letter looks exactly the same in a mirror?
+2026-12-22 16:49:40,961 INFO live.quiz: quiz round 5 (math): 56 ÷ 7 = ?
+2026-12-22 16:49:41,718 INFO live.quiz: quiz round 6 (logic): Today is Thursday. What day of the week will it be 100 days from now?
+2026-12-22 16:49:44,315 INFO live.quiz: quiz round 7 (odd): Which number does not belong? 16, 25, 36, 42
+2026-12-22 16:49:44,637 INFO live.quiz: quiz round 8 (matrix): Find the missing tile in the pattern.
+2026-12-22 16:49:48,808 INFO live.quiz: quiz round 9 (sequence): 15, 25, 35, 45, 55, ?
+2026-12-22 16:49:49,117 INFO live.quiz: quiz round 10 (spatial, boss): Every square on the border is shaded. How many squares stay unshaded?
+2026-12-22 16:54:10,454 INFO live.app: starting IQ MOG quiz server
+2026-12-22 16:54:10,455 INFO live.quiz: quiz round 1 (sequence): 4, 8, 16, 32, ?
+2026-12-22 16:54:19,973 INFO live.app: starting IQ MOG quiz server
+2026-12-22 16:54:19,973 INFO live.quiz: quiz round 1 (logic): A father is 4 times as old as his son. In 20 years, he will be twice as old as his son. How old is the son now?
+2026-12-22 16:54:20,062 INFO live.quiz: quiz round 1 (matrix): Which tile completes the matrix?
+2026-12-22 16:54:24,532 INFO live.app: shutting down IQ MOG quiz server
+2026-12-22 16:54:36,483 INFO live.quiz: quiz round 2 (spatial): The minute hand of a clock moves how many degrees in 20 minutes?
+2026-12-22 20:40:51,471 INFO live.app: starting IQ MOG quiz server
+2026-12-22 20:40:51,472 INFO live.quiz: quiz round 1 (odd): Which number does not belong? 11, 13, 17, 21
+2026-12-22 20:41:17,488 INFO live.quiz: quiz round 2 (logic): On a shelf, A is left of B. C is right of B. D is left of A. Which one is leftmost?
+2026-12-22 20:41:43,495 INFO live.quiz: quiz round 3 (math): 77 + ? = 111
+2026-12-22 20:42:09,501 INFO live.quiz: quiz round 4 (sequence): 21, 31, 41, 51, 61, ?
+2026-12-22 20:42:35,492 INFO live.quiz: quiz round 5 (spatial): The minute hand of a clock moves how many degrees in 20 minutes?
+2026-12-22 20:43:01,507 INFO live.quiz: quiz round 6 (matrix): Which option fits the empty cell?
+2026-12-22 20:43:27,539 INFO live.quiz: quiz round 7 (math): What is 6/8 of 56?
+2026-12-22 20:43:53,563 INFO live.quiz: quiz round 8 (odd): Which number does not belong? 64, 81, 100, 110
+2026-12-22 20:44:19,571 INFO live.quiz: quiz round 9 (matrix): Which tile completes the matrix?
+2026-12-22 20:44:45,583 INFO live.quiz: quiz round 10 (sequence, boss): 12, 20, 30, 42, ?
+2026-12-22 20:45:11,606 INFO live.quiz: quiz round 11 (spatial): A 3×3×3 cube is painted on the outside, then cut into 27 small cubes. How many small cubes have exactly 3 painted faces?
+2026-12-22 20:45:37,612 INFO live.quiz: quiz round 12 (logic): Today is Thursday. What day of the week will it be 100 days from now?
+2026-12-22 20:46:03,590 INFO live.quiz: quiz round 13 (spatial): A square sheet is folded in half twice. One hole is punched through all layers. How many holes are in the sheet when it is unfolded?
+2026-12-22 20:46:29,627 INFO live.quiz: quiz round 14 (logic): A farmer has 17 sheep. All but 9 run away. How many are left?
+2026-12-22 20:46:55,632 INFO live.quiz: quiz round 15 (odd): Which number does not belong? 121, 144, 169, 150
+2026-12-22 20:47:21,658 INFO live.quiz: quiz round 16 (matrix): Which option fits the empty cell?
+2026-12-22 20:47:47,669 INFO live.quiz: quiz round 17 (sequence): 9, 25, 41, 57, 73, ?
+2026-12-22 20:48:13,677 INFO live.quiz: quiz round 18 (math): What is 4/6 of 66?
+2026-12-22 20:48:39,692 INFO live.quiz: quiz round 19 (sequence): 19, 30, 21, 32, 23, ?
+2026-12-22 20:48:55,808 INFO live.app: starting IQ MOG quiz server
+2026-12-22 20:48:55,809 INFO live.quiz: quiz round 1 (math): 85 + 41 = ?
+2026-12-22 20:48:55,861 INFO live.quiz: quiz round 2 (odd): Which number does not belong? 8, 27, 64, 100
+2026-12-22 20:48:55,880 INFO live.app: shutting down IQ MOG quiz server
+2026-12-22 20:48:55,931 INFO live.quiz: quiz round 1 (math): Stub question?
+2026-12-22 20:48:55,932 INFO live.quiz: quiz round 2 (math): Stub question?
+2026-12-22 20:48:55,932 INFO live.quiz: quiz round 3 (math, boss): Stub question?
+2026-12-22 20:48:55,932 INFO live.quiz: quiz round 4 (math): Stub question?
+2026-12-22 20:48:55,938 INFO live.quiz: quiz round 1 (math): Stub question?
+2026-12-22 20:48:55,939 INFO live.quiz: quiz round 2 (math): Stub question?
+2026-12-22 20:48:55,946 INFO live.quiz: quiz round 1 (math): Stub question?
+2026-12-22 20:48:55,946 INFO live.quiz: quiz notice: Safe mode is active. Reset before starting.
+2026-12-22 20:48:55,948 INFO live.quiz: quiz round 1 (math): Stub question?
+2026-12-22 20:48:56,281 INFO live.quiz: quiz round 2 (math): Stub question?
+2026-12-22 20:49:07,671 INFO live.quiz: quiz round 1 (odd): Which number does not belong? 8, 27, 64, 100
+2026-12-22 20:49:11,475 INFO live.quiz: quiz round 2 (math): If 8x + 35 = 59, what is x?
+2026-12-22 20:49:12,218 INFO live.quiz: quiz round 3 (spatial): Every square on the border is shaded. How many squares stay unshaded?
+2026-12-22 20:49:12,969 INFO live.quiz: quiz round 4 (logic): Tom is taller than Ana. Ana is taller than Ben. Who is the shortest?
+2026-12-22 20:49:13,735 INFO live.quiz: quiz round 5 (matrix): Find the missing tile in the pattern.
+2026-12-22 20:49:14,457 INFO live.quiz: quiz round 6 (math): What is 2/3 of 18?
+2026-12-22 20:49:17,062 INFO live.quiz: quiz round 7 (logic): Some Bloops are Zinks. All Zinks are Razzies. Which must be true?
+2026-12-22 20:49:17,388 INFO live.quiz: quiz round 8 (spatial): All border squares are shaded. How many squares stay unshaded?
+2026-12-22 20:49:17,731 INFO live.quiz: quiz round 9 (matrix): Which tile completes the matrix?
+2026-12-22 20:49:21,947 INFO live.quiz: quiz round 10 (sequence, boss): 3, 15, 18, 33, 51, ?
+2026-12-22 20:49:22,284 INFO live.quiz: quiz round 11 (odd): Which number does not belong? 3, 5, 7, 9
+2026-12-22 20:49:22,630 INFO live.quiz: quiz round 12 (logic): A snail climbs 3 m up a wall each day and slips 2 m down each night. The wall is 10 m tall. On which day does it reach the top?
+2026-12-22 20:49:22,954 INFO live.quiz: quiz round 13 (matrix): Which tile completes the matrix?
+2026-12-22 20:49:23,301 INFO live.quiz: quiz round 14 (odd): Which one is the odd one out? Square, Circle, Triangle, Cube
+2026-12-22 20:49:23,642 INFO live.quiz: quiz round 15 (spatial): A cube is painted on all faces, then cut into 64 equal small cubes. How many small cubes have exactly 2 painted faces?
+2026-12-22 20:49:23,951 INFO live.quiz: quiz round 16 (sequence): 10, 18, 13, 23, 16, 28, ?
+2026-12-22 20:49:24,279 INFO live.quiz: quiz round 17 (math): 85 + 81 = ?
+2026-12-22 20:49:24,588 INFO live.quiz: quiz round 18 (logic): How many times does the digit 9 appear in the numbers from 1 to 100?
+2026-12-22 20:49:24,930 INFO live.quiz: quiz round 19 (matrix): Which tile completes the matrix?
+2026-12-22 20:49:25,239 INFO live.quiz: quiz round 20 (math, boss): What is 2/3 of 54?
+2026-12-22 20:49:25,560 INFO live.quiz: quiz round 21 (spatial): The minute hand of a clock moves how many degrees in 20 minutes?
+2026-12-22 20:49:25,886 INFO live.quiz: quiz round 22 (sequence): 14, 24, 21, 31, 28, ?
+2026-12-22 20:49:26,197 INFO live.quiz: quiz round 23 (odd): Which number does not belong? 16, 25, 36, 42
+2026-12-22 20:49:26,534 INFO live.quiz: quiz round 24 (logic): If 3 cats catch 3 mice in 3 minutes, how many cats catch 9 mice in 9 minutes?
+2026-12-22 20:49:26,875 INFO live.quiz: quiz round 25 (sequence): 6, 12, 24, 48, ?
+2026-12-22 20:49:27,196 INFO live.quiz: quiz round 26 (spatial): A 3×3×3 cube is painted on the outside, then cut into 27 small cubes. How many small cubes have exactly 3 painted faces?
+2026-12-22 20:49:27,506 INFO live.quiz: quiz round 27 (math): If 7x + 39 = 81, what is x?
+2026-12-22 20:49:27,815 INFO live.quiz: quiz round 28 (matrix): Find the missing tile in the pattern.
+2026-12-22 20:49:28,170 INFO live.quiz: quiz round 29 (odd): Which number does not belong? 11, 13, 17, 21
+2026-12-22 20:49:28,510 INFO live.quiz: quiz round 30 (sequence, boss): 13, 17, 22, 28, 35, ?
+2026-12-22 20:49:28,817 INFO live.quiz: quiz round 31 (odd): Which one is the odd one out? Mercury, Venus, Earth, Titan
+2026-12-22 20:49:29,126 INFO live.quiz: quiz round 32 (matrix): Which option fits the empty cell?
+2026-12-22 20:49:29,462 INFO live.quiz: quiz round 33 (logic): Today is Thursday. What day of the week will it be 100 days from now?
+2026-12-22 20:49:29,806 INFO live.quiz: quiz round 34 (spatial): Which letter looks exactly the same in a mirror?
+2026-12-22 20:49:30,127 INFO live.quiz: quiz round 35 (math): What is 5/6 of 84?
+2026-12-22 20:49:30,438 INFO live.quiz: quiz round 36 (matrix): Find the missing tile in the pattern.
+2026-12-22 20:49:30,749 INFO live.quiz: quiz round 37 (spatial): How many squares of all sizes are in a 4×4 grid?
+2026-12-22 20:49:31,080 INFO live.quiz: quiz round 38 (logic): A father is 4 times as old as his son. In 20 years, he will be twice as old as his son. How old is the son now?
+2026-12-22 20:49:31,417 INFO live.quiz: quiz round 39 (sequence): 9, 16, 25, 36, ?
+2026-12-22 20:49:31,755 INFO live.quiz: quiz round 40 (math, boss): What is 55% of 280?
+2026-12-22 20:49:32,114 INFO live.quiz: quiz round 41 (odd): Which one is the odd one out? Red, Blue, Green, Heavy
+2026-12-22 20:49:32,421 INFO live.quiz: quiz round 42 (math): What is 20% of 120?
+2026-12-22 20:49:32,758 INFO live.quiz: quiz round 43 (odd): Which number does not belong? 64, 81, 100, 110
+2026-12-22 20:49:33,082 INFO live.quiz: quiz round 44 (sequence): 5, 13, 22, 32, 43, ?
+2026-12-22 20:49:33,392 INFO live.quiz: quiz round 45 (matrix): Which tile completes the matrix?
+2026-12-22 20:49:33,716 INFO live.quiz: quiz round 46 (spatial): A square sheet is folded in half twice. One hole is punched through all layers. How many holes are in the sheet when it is unfolded?
+2026-12-22 20:49:34,035 INFO live.quiz: quiz round 47 (logic): A clock shows exactly 3:00. What is the angle between the hour and minute hands?
+2026-12-22 20:49:34,376 INFO live.quiz: quiz round 48 (matrix): Which tile completes the matrix?
+2026-12-22 20:49:34,701 INFO live.quiz: quiz round 49 (sequence): 19, 32, 21, 34, 23, ?
+2026-12-22 20:49:35,030 INFO live.quiz: quiz round 50 (logic, boss): A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost?
+2026-12-22 20:49:35,388 INFO live.quiz: quiz round 51 (math): What is 5/8 of 64?
+2026-12-22 20:49:35,726 INFO live.quiz: quiz round 52 (odd): Which number does not belong? 121, 144, 169, 150
+2026-12-22 20:49:36,050 INFO live.quiz: quiz round 53 (spatial): The minute hand of a clock moves how many degrees in 20 minutes?
+2026-12-22 20:49:36,402 INFO live.quiz: quiz round 54 (matrix): Which tile completes the matrix?
+2026-12-22 20:49:36,726 INFO live.quiz: quiz round 55 (math): If 6x + 38 = 92, what is x?
+2026-12-22 20:49:37,049 INFO live.quiz: quiz round 56 (odd): Which number does not belong? 16, 25, 36, 42
+2026-12-22 20:49:37,396 INFO live.quiz: quiz round 57 (logic): You are in a race and you pass the person in second place. What place are you in now?
+2026-12-22 20:49:37,730 INFO live.quiz: quiz round 58 (sequence): 4, 9, 15, 22, 30, ?
+2026-12-22 20:49:38,053 INFO live.quiz: quiz round 59 (spatial): A 3×3×3 cube is painted on the outside, then cut into 27 small cubes. How many small cubes have exactly 3 painted faces?
+2026-12-22 20:49:38,363 INFO live.quiz: quiz round 60 (odd, boss): Which month does not belong? January, March, June, July
+2026-12-22 20:49:38,704 INFO live.quiz: quiz round 61 (sequence): 36, 49, 64, 81, ?
+2026-12-22 20:49:39,037 INFO live.quiz: quiz round 62 (matrix): Find the missing tile in the pattern.
+2026-12-22 20:49:39,378 INFO live.quiz: quiz round 63 (spatial): Every square on the border is shaded. How many squares stay unshaded?
+2026-12-22 20:50:05,388 INFO live.quiz: quiz round 64 (math): 22 × 9 = ?
+2026-12-22 20:50:31,374 INFO live.quiz: quiz round 65 (logic): A farmer has 17 sheep. All but 9 run away. How many are left?
+2026-12-22 20:50:57,381 INFO live.quiz: quiz round 66 (sequence): 2, 4, 8, 16, ?
+2026-12-22 20:51:23,372 INFO live.quiz: quiz round 67 (spatial): How many small squares are still empty?
+2026-12-22 20:51:49,372 INFO live.quiz: quiz round 68 (odd): Which number does not belong? 8, 27, 64, 100
+2026-12-22 20:52:01,755 INFO live.quiz: quiz round 1 (logic): Some Bloops are Zinks. All Zinks are Razzies. Which must be true?
+2026-12-22 20:52:11,970 INFO live.quiz: quiz round 2 (math): What is the average of 18, 23, and 31?
+2026-12-22 20:52:35,812 INFO live.quiz: quiz round 1 (matrix): Complete the 3×3 pattern.
+2026-12-22 20:52:46,454 INFO live.quiz: quiz round 2 (logic): If 3 cats catch 3 mice in 3 minutes, how many cats catch 9 mice in 9 minutes?
+2026-12-22 20:53:12,489 INFO live.quiz: quiz round 3 (sequence): 6, 12, 24, 48, ?
+2026-12-22 20:53:38,472 INFO live.quiz: quiz round 4 (spatial): A cube is painted on all faces, then cut into 64 equal small cubes. How many small cubes have exactly 2 painted faces?
+2026-12-22 20:54:04,464 INFO live.quiz: quiz round 5 (math): 51 + 63 = ?
+2026-12-22 20:54:12,576 INFO live.app: starting IQ MOG quiz server
+2026-12-22 20:54:12,577 INFO live.quiz: quiz round 1 (logic): How many times does the digit 9 appear in the numbers from 1 to 100?
+2026-12-22 20:54:12,625 INFO live.quiz: quiz round 2 (odd): Which number does not belong? 121, 144, 169, 150
+2026-12-22 20:54:12,646 INFO live.app: shutting down IQ MOG quiz server
+2026-12-22 20:54:12,694 INFO live.quiz: quiz round 1 (math): Stub question?
+2026-12-22 20:54:12,695 INFO live.quiz: quiz round 2 (math): Stub question?
+2026-12-22 20:54:12,695 INFO live.quiz: quiz round 3 (math, boss): Stub question?
+2026-12-22 20:54:12,695 INFO live.quiz: quiz round 4 (math): Stub question?
+2026-12-22 20:54:12,701 INFO live.quiz: quiz round 1 (math): Stub question?
+2026-12-22 20:54:12,702 INFO live.quiz: quiz round 2 (math): Stub question?
+2026-12-22 20:54:12,704 INFO live.quiz: quiz round 1 (math): Stub question?
+2026-12-22 20:54:12,704 INFO live.quiz: quiz notice: Safe mode is active. Reset before starting.
+2026-12-22 20:54:12,705 INFO live.quiz: quiz round 1 (math): Stub question?
+2026-12-22 20:54:13,022 INFO live.quiz: quiz round 2 (math): Stub question?
+2026-12-22 20:54:30,480 INFO live.quiz: quiz round 6 (odd): Which one is the odd one out? Mercury, Venus, Earth, Titan
+2026-12-22 20:54:56,490 INFO live.quiz: quiz round 7 (matrix): Find the missing tile in the pattern.
+2026-12-22 20:55:22,490 INFO live.quiz: quiz round 8 (logic): Today is Thursday. What day of the week will it be 100 days from now?
+2026-12-22 20:55:48,469 INFO live.quiz: quiz round 9 (sequence): 29, 37, 35, 43, 41, ?
+2026-12-22 20:56:14,462 INFO live.quiz: quiz round 10 (matrix, boss): Which tile completes the matrix?
+2026-12-22 20:56:40,495 INFO live.quiz: quiz round 11 (spatial): How many squares of all sizes are in a 4×4 grid?
+2026-12-22 20:57:06,515 INFO live.quiz: quiz round 12 (math): If 8x + 37 = 133, what is x?
+2026-12-22 20:57:32,536 INFO live.quiz: quiz round 13 (odd): Which number does not belong? 121, 144, 169, 150
+2026-12-22 20:57:58,547 INFO live.quiz: quiz round 14 (matrix): Which tile completes the matrix?
+2026-12-22 20:58:24,568 INFO live.quiz: quiz round 15 (math): What is 2/4 of 64?
+2026-12-22 20:58:50,560 INFO live.quiz: quiz round 16 (spatial): All border squares are shaded. How many squares stay unshaded?
+2026-12-22 20:59:16,598 INFO live.quiz: quiz round 17 (logic): If today is Wednesday, what day was it 3 days ago?
+2026-12-22 20:59:42,619 INFO live.quiz: quiz round 18 (sequence): 25, 36, 49, 64, ?
+2026-12-22 21:00:08,638 INFO live.quiz: quiz round 19 (odd): Which number does not belong? 11, 13, 17, 21
+2026-12-22 21:00:34,651 INFO live.quiz: quiz round 20 (logic, boss): If 5 machines take 5 minutes to make 5 widgets, how long do 100 machines take to make 100 widgets?
+2026-12-22 21:01:00,665 INFO live.quiz: quiz round 21 (math): 15 × 4 = ?
+2026-12-22 21:01:26,700 INFO live.quiz: quiz round 22 (matrix): Which option fits the empty cell?
+2026-12-22 21:01:52,733 INFO live.quiz: quiz round 23 (sequence): 18, 32, 20, 34, 22, ?
+2026-12-22 21:02:18,748 INFO live.quiz: quiz round 24 (odd): Which number does not belong? 64, 81, 100, 110
+2026-12-22 21:02:44,763 INFO live.quiz: quiz round 25 (spatial): Every square on the border is shaded. How many squares stay unshaded?
+2026-12-22 21:03:10,800 INFO live.quiz: quiz round 26 (logic): A farmer has 17 sheep. All but 9 run away. How many are left?
+2026-12-22 21:03:36,828 INFO live.quiz: quiz round 27 (odd): Which number does not belong? 3, 5, 7, 9
+2026-12-22 21:04:02,856 INFO live.quiz: quiz round 28 (math): 133 − 33 = ?
+2026-12-22 21:04:28,870 INFO live.quiz: quiz round 29 (sequence): 9, 23, 12, 32, 15, 41, ?
+2026-12-22 21:04:54,908 INFO live.quiz: quiz round 30 (matrix, boss): Complete the 3×3 pattern.
+2026-12-22 21:05:20,939 INFO live.quiz: quiz round 31 (spatial): How many squares are shaded?
+2026-12-22 21:05:46,938 INFO live.quiz: quiz round 32 (matrix): Which tile completes the matrix?
+2026-12-22 21:06:12,961 INFO live.quiz: quiz round 33 (math): 84 + 71 = ?
+2026-12-22 21:06:30,934 INFO live.app: starting IQ MOG quiz server
+2026-12-22 21:06:30,935 INFO live.quiz: quiz round 1 (matrix): Find the missing tile in the pattern.
+2026-12-22 21:06:30,991 INFO live.quiz: quiz round 2 (math): What is 3/5 of 55?
+2026-12-22 21:06:31,015 INFO live.app: shutting down IQ MOG quiz server
+2026-12-22 21:06:31,043 INFO live.app: starting IQ MOG quiz server
+2026-12-22 21:06:31,044 INFO live.quiz: quiz round 1 (logic): A clock shows exactly 3:00. What is the angle between the hour and minute hands?
+2026-12-22 21:06:31,051 WARNING live.app: Spotify callback failed: Spotify login expired or state does not match.
+2026-12-22 21:06:31,064 INFO live.app: shutting down IQ MOG quiz server
+2026-12-22 21:06:38,985 INFO live.quiz: quiz round 34 (odd): Which number does not belong? 16, 25, 36, 42
+2026-12-22 21:07:05,004 INFO live.quiz: quiz round 35 (logic): Some Bloops are Zinks. All Zinks are Razzies. Which must be true?
+2026-12-22 21:07:29,272 INFO live.app: starting IQ MOG quiz server
+2026-12-22 21:07:29,272 INFO live.quiz: quiz round 1 (sequence): 10, 23, 36, 49, 62, ?
+2026-12-22 21:07:31,014 INFO live.quiz: quiz round 36 (sequence): 10, 23, 13, 33, 16, 43, ?
+2026-12-22 21:07:32,868 INFO live.app: shutting down IQ MOG quiz server
+2026-12-22 21:07:57,009 INFO live.quiz: quiz round 37 (spatial): A square sheet is folded in half twice. One hole is punched through all layers. How many holes are in the sheet when it is unfolded?
+2026-12-22 21:08:23,039 INFO live.quiz: quiz round 38 (matrix): Which tile completes the matrix?
+2026-12-22 21:08:30,983 INFO live.app: starting IQ MOG quiz server
+2026-12-22 21:08:30,984 INFO live.quiz: quiz round 1 (matrix): Which tile completes the matrix?
+2026-12-22 21:08:56,999 INFO live.quiz: quiz round 2 (spatial): A 3×3×3 cube is painted on the outside, then cut into 27 small cubes. How many small cubes have exactly 3 painted faces?
+2026-12-22 21:09:01,663 INFO live.app: starting IQ MOG quiz server
+2026-12-22 21:09:01,664 INFO live.quiz: quiz round 1 (math): 112 ÷ 8 = ?
+2026-12-22 21:09:06,567 INFO live.app: shutting down IQ MOG quiz server
+2026-12-22 21:09:23,029 INFO live.quiz: quiz round 3 (sequence): 18, 33, 48, 63, 78, ?
+2026-12-22 21:09:32,143 INFO live.app: starting IQ MOG quiz server
+2026-12-22 21:09:32,143 INFO live.quiz: quiz round 1 (spatial): Every square on the border is shaded. How many squares stay unshaded?
+2026-12-22 21:09:35,506 INFO live.app: shutting down IQ MOG quiz server
+2026-12-22 21:09:49,049 INFO live.quiz: quiz round 4 (math): 67 − 24 = ?
+2026-12-22 21:09:57,063 INFO live.app: starting IQ MOG quiz server
+2026-12-22 21:09:57,064 INFO live.quiz: quiz round 1 (matrix): Find the missing tile in the pattern.
+2026-12-22 21:10:01,742 INFO live.app: shutting down IQ MOG quiz server
+2026-12-22 21:10:11,934 INFO live.app: starting IQ MOG quiz server
+2026-12-22 21:10:14,439 INFO live.tiktok: TikTok bridge thread started for @zombimate
+2026-12-22 21:10:14,440 INFO live.quiz: quiz round 1 (odd): Which number does not belong? 16, 25, 36, 42
+2026-12-22 21:10:15,856 WARNING live.tiktok: TikTok bridge disconnected: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:10:15,857 WARNING live.quiz: quiz bridge error: Bridge error: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:10:22,523 WARNING live.tiktok: TikTok bridge disconnected: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:10:22,524 WARNING live.quiz: quiz bridge error: Bridge error: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:10:30,863 INFO live.tiktok: connected to @zombimate
+2026-12-22 21:10:30,864 INFO live.quiz: quiz bridge connected: Connected to @zombimate
+2026-12-22 21:10:40,422 INFO live.quiz: quiz round 2 (sequence): 3, 9, 27, 81, ?
+2026-12-22 21:11:06,458 INFO live.quiz: quiz round 3 (matrix): Find the missing tile in the pattern.
+2026-12-22 21:11:32,471 INFO live.quiz: quiz round 4 (spatial): How many squares of all sizes are in a 4×4 grid?
+2026-12-22 21:11:58,494 INFO live.quiz: quiz round 5 (logic): A father is 4 times as old as his son. In 20 years, he will be twice as old as his son. How old is the son now?
+2026-12-22 21:12:24,509 INFO live.quiz: quiz round 6 (math): 29 + ? = 111
+2026-12-22 21:12:50,544 INFO live.quiz: quiz round 7 (odd): Which number does not belong? 8, 27, 64, 100
+2026-12-22 21:13:16,570 INFO live.quiz: quiz round 8 (sequence): 25, 35, 32, 42, 39, ?
+2026-12-22 21:13:42,601 INFO live.quiz: quiz round 9 (logic): How many times does the digit 9 appear in the numbers from 1 to 100?
+2026-12-22 21:14:08,618 INFO live.quiz: quiz round 10 (spatial, boss): A 3×3×3 cube is painted on the outside, then cut into 27 small cubes. How many small cubes have exactly 3 painted faces?
+2026-12-22 21:14:34,645 INFO live.quiz: quiz round 11 (matrix): Complete the 3×3 pattern.
+2026-12-22 21:15:00,640 INFO live.quiz: quiz round 12 (math): 148 − 121 = ?
+2026-12-22 21:15:26,669 INFO live.quiz: quiz round 13 (sequence): 25, 36, 49, 64, ?
+2026-12-22 21:15:52,689 INFO live.quiz: quiz round 14 (logic): No reptiles are mammals. All snakes are reptiles. Which must be true?
+2026-12-22 21:16:18,711 INFO live.quiz: quiz round 15 (matrix): Complete the 3×3 pattern.
+2026-12-22 21:16:20,790 INFO live.app: starting IQ MOG quiz server
+2026-12-22 21:16:20,790 INFO live.quiz: quiz round 1 (sequence): 9, 23, 13, 29, 17, 35, ?
+2026-12-22 21:16:20,848 INFO live.quiz: quiz round 2 (math): 64 ÷ 8 = ?
+2026-12-22 21:16:20,875 INFO live.app: shutting down IQ MOG quiz server
+2026-12-22 21:16:20,903 INFO live.app: starting IQ MOG quiz server
+2026-12-22 21:16:20,904 INFO live.quiz: quiz round 1 (math): 98 ÷ 7 = ?
+2026-12-22 21:16:20,911 WARNING live.app: Spotify callback failed: Spotify login expired or state does not match.
+2026-12-22 21:16:20,925 INFO live.app: shutting down IQ MOG quiz server
+2026-12-22 21:16:28,581 INFO live.quiz: quiz round 1 (math): 118 − 83 = ?
+2026-12-22 21:16:33,794 INFO live.quiz: quiz round 2 (spatial): How many triangles are in this figure?
+2026-12-22 21:16:34,620 INFO live.quiz: quiz round 3 (odd): Which number does not belong? 121, 144, 169, 150
+2026-12-22 21:16:35,361 INFO live.quiz: quiz round 4 (spatial): A square sheet is folded in half twice. One hole is punched through all layers. How many holes are in the sheet when it is unfolded?
+2026-12-22 21:16:36,129 INFO live.quiz: quiz round 5 (odd): Which one is the odd one out? Square, Circle, Triangle, Cube
+2026-12-22 21:16:36,904 INFO live.quiz: quiz round 6 (math): 38 + 83 = ?
+2026-12-22 21:16:39,878 INFO live.quiz: quiz round 7 (logic): All cats are animals. Some animals are black. Which must be true?
+2026-12-22 21:16:40,196 INFO live.quiz: quiz round 8 (matrix): Complete the 3×3 pattern.
+2026-12-22 21:16:45,312 INFO live.quiz: quiz round 9 (sequence): 18, 31, 22, 35, 26, ?
+2026-12-22 21:16:45,627 INFO live.quiz: quiz round 10 (matrix, boss): Which option fits the empty cell?
+2026-12-22 21:16:45,940 INFO live.quiz: quiz round 11 (sequence): 3, 6, 12, 24, ?
+2026-12-22 21:16:46,253 INFO live.quiz: quiz round 12 (math): What is 3/4 of 72?
+2026-12-22 21:16:46,565 INFO live.quiz: quiz round 13 (spatial): Which shape has exactly 3 corners?
+2026-12-22 21:16:46,880 INFO live.quiz: quiz round 14 (logic): A farmer has 17 sheep. All but 9 run away. How many are left?
+2026-12-22 21:16:47,194 INFO live.quiz: quiz round 15 (odd): Which number does not belong? 11, 13, 17, 21
+2026-12-22 21:16:47,508 INFO live.quiz: quiz round 16 (matrix): Which tile completes the matrix?
+2026-12-22 21:16:47,845 INFO live.quiz: quiz round 17 (logic): A snail climbs 3 m up a wall each day and slips 2 m down each night. The wall is 10 m tall. On which day does it reach the top?
+2026-12-22 21:16:48,159 INFO live.quiz: quiz round 18 (sequence): 4, 11, 12, 19, 20, 27, ?
+2026-12-22 21:16:48,473 INFO live.quiz: quiz round 19 (math): What is 6/8 of 88?
+2026-12-22 21:16:48,787 INFO live.quiz: quiz round 20 (odd, boss): Which month does not belong? January, March, June, July
+2026-12-22 21:16:49,118 INFO live.quiz: quiz round 21 (spatial): A cube is painted on all faces, then cut into 64 equal small cubes. How many small cubes have exactly 2 painted faces?
+2026-12-22 21:16:49,457 INFO live.quiz: quiz round 22 (math): What is 5/8 of 56?
+2026-12-22 21:16:49,769 INFO live.quiz: quiz round 23 (sequence): 11, 19, 28, 38, 49, ?
+2026-12-22 21:16:50,082 INFO live.quiz: quiz round 24 (matrix): Which option fits the empty cell?
+2026-12-22 21:16:50,396 INFO live.quiz: quiz round 25 (logic): Today is Thursday. What day of the week will it be 100 days from now?
+2026-12-22 21:16:50,709 INFO live.quiz: quiz round 26 (odd): Which one is the odd one out? Red, Blue, Green, Heavy
+2026-12-22 21:16:51,037 INFO live.quiz: quiz round 27 (spatial): A 3×3×3 cube is painted on the outside, then cut into 27 small cubes. How many small cubes have exactly 3 painted faces?
+2026-12-22 21:16:51,351 INFO live.quiz: quiz round 28 (math): What is 35% of 160?
+2026-12-22 21:16:51,665 INFO live.quiz: quiz round 29 (sequence): 19, 35, 51, 67, 83, ?
+2026-12-22 21:16:52,001 INFO live.quiz: quiz round 30 (matrix, boss): Complete the 3×3 pattern.
+2026-12-22 21:16:52,319 INFO live.quiz: quiz round 31 (logic): A clock shows exactly 3:00. What is the angle between the hour and minute hands?
+2026-12-22 21:16:52,668 INFO live.quiz: quiz round 32 (odd): Which number does not belong? 64, 81, 100, 110
+2026-12-22 21:16:52,999 INFO live.quiz: quiz round 33 (spatial): All border squares are shaded. How many squares stay unshaded?
+2026-12-22 21:17:19,040 INFO live.quiz: quiz round 34 (logic): How many times does the digit 9 appear in the numbers from 1 to 100?
+2026-12-22 21:17:21,628 WARNING live.tiktok: TikTok bridge disconnected: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:17:21,629 WARNING live.quiz: quiz bridge error: Bridge error: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:17:27,673 WARNING live.tiktok: TikTok bridge disconnected: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:17:27,675 WARNING live.quiz: quiz bridge error: Bridge error: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:17:33,721 WARNING live.tiktok: TikTok bridge disconnected: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:17:33,722 WARNING live.quiz: quiz bridge error: Bridge error: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:17:39,780 WARNING live.tiktok: TikTok bridge disconnected: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:17:39,780 WARNING live.quiz: quiz bridge error: Bridge error: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:17:45,068 INFO live.quiz: quiz round 35 (odd): Which number does not belong? 16, 25, 36, 42
+2026-12-22 21:17:45,774 WARNING live.tiktok: TikTok bridge disconnected: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:17:45,774 WARNING live.quiz: quiz bridge error: Bridge error: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:17:52,229 WARNING live.tiktok: TikTok bridge disconnected: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:17:52,230 WARNING live.quiz: quiz bridge error: Bridge error: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:17:58,658 WARNING live.tiktok: TikTok bridge disconnected: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:17:58,659 WARNING live.quiz: quiz bridge error: Bridge error: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:18:04,997 WARNING live.tiktok: TikTok bridge disconnected: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:18:04,997 WARNING live.quiz: quiz bridge error: Bridge error: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:18:11,032 WARNING live.tiktok: TikTok bridge disconnected: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:18:11,032 WARNING live.quiz: quiz bridge error: Bridge error: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:18:11,079 INFO live.quiz: quiz round 36 (matrix): Complete the 3×3 pattern.
+2026-12-22 21:18:17,019 WARNING live.tiktok: TikTok bridge disconnected: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:18:17,020 WARNING live.quiz: quiz bridge error: Bridge error: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:18:23,328 WARNING live.tiktok: TikTok bridge disconnected: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:18:23,329 WARNING live.quiz: quiz bridge error: Bridge error: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:18:29,337 WARNING live.tiktok: TikTok bridge disconnected: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:18:29,338 WARNING live.quiz: quiz bridge error: Bridge error: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:18:47,263 INFO live.app: starting IQ MOG quiz server
+2026-12-22 21:18:49,665 INFO live.tiktok: TikTok bridge thread started for @zombimate
+2026-12-22 21:18:49,665 INFO live.quiz: quiz round 1 (math): What is the average of 15, 20, and 31?
+2026-12-22 21:18:50,728 WARNING live.tiktok: TikTok bridge disconnected: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:18:50,729 WARNING live.quiz: quiz bridge error: Bridge error: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:18:56,748 WARNING live.tiktok: TikTok bridge disconnected: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:18:56,749 WARNING live.quiz: quiz bridge error: Bridge error: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:18:59,361 INFO live.app: starting IQ MOG quiz server
+2026-12-22 21:18:59,363 INFO live.quiz: quiz round 1 (math): What is the average of 55, 43, and 37?
+2026-12-22 21:18:59,473 INFO live.quiz: quiz round 1 (spatial): All border squares are shaded. How many squares stay unshaded?
+2026-12-22 21:18:59,610 INFO live.quiz: quiz round 2 (sequence): 10, 16, 23, 31, 40, ?
+2026-12-22 21:18:59,861 INFO live.quiz: quiz round 3 (odd): Which month does not belong? January, March, June, July
+2026-12-22 21:19:00,111 INFO live.quiz: quiz round 4 (matrix): Complete the 3×3 pattern.
+2026-12-22 21:19:03,033 WARNING live.tiktok: TikTok bridge disconnected: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:19:03,034 WARNING live.quiz: quiz bridge error: Bridge error: TikTokLive v7.0.1 -> UserOfflineError
+2026-12-22 21:19:06,332 INFO live.app: shutting down IQ MOG quiz server

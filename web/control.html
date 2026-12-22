@@ -3,26 +3,40 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
-  <title>ZOMI // IQ MAXXING Control</title>
-  <link rel="stylesheet" href="/static/css/control.css" />
+  <title>IQ MOG · Operator Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/control.css?v=20261263" />
 </head>
 <body>
   <main class="control">
     <header class="control-head">
-      <div>
-        <div class="eyebrow">OPERATOR CONSOLE</div>
-        <h1>ZOMI <span>/ IQ MAXXING</span></h1>
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M18.5 2.8 6.6 18.2h7.2L12.6 29 25.4 12.7h-8l1.1-9.9Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <div>
+          <div class="eyebrow">OPERATOR CONSOLE · ZOMI</div>
+          <h1>IQ <span>MOG</span></h1>
+        </div>
       </div>
       <div class="head-right">
-        <a href="/quiz" target="_blank" rel="noreferrer">Stream view ↗</a>
+        <a class="stream-link" href="/quiz" target="_blank" rel="noreferrer">Open stream view <span>↗</span></a>
         <span id="conn" class="conn">CONNECTING</span>
       </div>
     </header>
 
     <section class="kill-zone">
+      <div class="kill-copy">
+        <div class="kill-kicker">SAFETY SWITCH</div>
+        <p>Halts the quiz immediately and puts it in safe mode. Press Reset to continue.</p>
+      </div>
       <button id="kill" class="kill">■ EMERGENCY STOP <kbd>K</kbd></button>
-      <p>Halts the quiz immediately and puts it in safe mode. Press Reset to continue.</p>
     </section>
 
     <section class="grid">
@@ -43,7 +57,7 @@
       <div class="card controls-card">
         <div class="card-title">ROUND CONTROL</div>
         <div class="button-row">
-          <button id="start">▶ Start / Next</button>
+          <button id="start" class="primary">▶ Start / Next</button>
           <button id="pause">⏸ Pause</button>
           <button id="resume">⏵ Resume</button>
           <button id="skip">⏭ Reveal / Skip</button>
@@ -57,7 +71,7 @@
 
       <div class="card" id="quiz-card">
         <div class="card-title">LEADERBOARD (FICTIONAL IQ)</div>
-        <div id="board" class="question">No players yet.</div>
+        <div id="board" class="question board-text">No players yet.</div>
         <p class="hint">Viewers answer in chat with <code>!1</code>–<code>!4</code> or <code>!a</code>–<code>!d</code>. The first answer from each viewer counts. Quick answer buttons send a test answer as a new mock player.</p>
       </div>
 
@@ -69,7 +83,7 @@
             <label>Name<input id="c-name" value="Mock Viewer" /></label>
           </div>
           <label>Answer comment<input id="c-text" placeholder="!1" /></label>
-          <button type="submit">Send comment</button>
+          <button type="submit" class="primary">Send comment</button>
         </form>
         <div class="divider"></div>
         <div class="quick">
@@ -98,6 +112,26 @@
         <div class="card-title spaced">HOTKEYS</div>
         <p class="hint"><kbd>1</kbd>–<kbd>4</kbd> quick answer &nbsp;·&nbsp; <kbd>Q</kbd> answer box &nbsp;·&nbsp; <kbd>S</kbd> reveal / next &nbsp;·&nbsp; <kbd>K</kbd> stop</p>
       </div>
+
+      <div class="card spotify-card">
+        <div class="card-title">SPOTIFY NOW PLAYING</div>
+        <p class="hint spotify-intro">
+          Play songs in your own Spotify app or device. The stream overlay shows a
+          notification with the current song when it changes. Song requests are off.
+        </p>
+        <div class="spotify-actions">
+          <a id="spotify-connect" class="spotify-link" href="/api/spotify/login" target="_blank" rel="noopener" hidden>♫ Connect Spotify</a>
+          <button id="spotify-disconnect" type="button" hidden>Disconnect</button>
+        </div>
+        <div class="spotify-status" id="spotify-status">Checking Spotify…</div>
+        <div class="spotify-now" id="spotify-now" hidden>
+          <img id="spotify-cover" alt="" referrerpolicy="no-referrer" />
+          <div class="spotify-now-copy">
+            <b id="spotify-track"></b>
+            <span id="spotify-artist"></span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <footer class="control-foot">
@@ -106,6 +140,6 @@
     </footer>
   </main>
 
-  <script type="module" src="/static/js/control.js"></script>
+  <script type="module" src="/static/js/control.js?v=20261263"></script>
 </body>
 </html>

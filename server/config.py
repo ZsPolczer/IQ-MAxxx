@@ -1,4 +1,4 @@
-"""Configuration loading for ZOMI // IQ MAXXING."""
+"""Configuration loading for ZOMI // IQ MOG."""
 
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ def public_quiz_config(show: Dict[str, Any]) -> Dict[str, Any]:
     """Public settings for the quiz overlay page."""
     quiz = show.get("quiz", {}) or {}
     return {
-        "question_seconds": max(0.05, float(quiz.get("question_seconds", 10))),
+        "question_seconds": max(0.05, float(quiz.get("question_seconds", 20))),
         "result_seconds": max(0.05, float(quiz.get("result_seconds", 6))),
         "boss_every": max(0, int(quiz.get("boss_every", 10))),
         "boss_multiplier": max(1, int(quiz.get("boss_multiplier", 2))),

@@ -4,7 +4,7 @@ cd /d "%~dp0"
 set "PY=%USERPROFILE%\miniconda3\envs\alzheimer_env\python.exe"
 if not exist "%PY%" set "PY=python"
 set ZOMI_MOCK=1
-echo Starting ZOMI IQ MAXXING quiz (mock chat)...
+echo Starting ZOMI IQ MOG quiz (mock chat)...
 echo Stream: http://127.0.0.1:8789/quiz
 echo Control: http://127.0.0.1:8789/control
 echo Press Ctrl+C to stop.

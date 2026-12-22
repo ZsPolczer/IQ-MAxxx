@@ -1,0 +1,3 @@
+# Local runtime data and Spotify OAuth tokens
+runs/spotify_token.json
+runs/spotify_token.tmp

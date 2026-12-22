@@ -139,6 +139,15 @@ def test_fake_iq_bands_are_fictional_and_monotonic():
     assert band["fictional"] is True
     assert band["low"] <= band["iq"] <= band["high"]
     assert band["range"] and band["band"]
+    average = iq_public(5, 0, 0)  # 115
+    assert average["range"] == "100–115" and average["band"] == "Average"
+    superior = iq_public(6, 0, 0)  # 118
+    assert superior["range"] == "116–129" and superior["band"] == "Superior"
+    gifted = iq_public(10, 0, 0)  # 130
+    assert gifted["range"] == "130–139" and gifted["band"] == "Gifted"
+    genius = iq_public(14, 0, 0)  # 142
+    assert genius["range"] == "140+" and genius["band"] == "Genius"
+    assert "⚡" in genius["icon"] and "🧠" in genius["icon"]
 
 
 def test_score_answer_points_speed_streak_and_boss():
@@ -173,14 +182,14 @@ def test_score_answer_points_speed_streak_and_boss():
 def test_bank_generates_valid_varied_questions():
     bank = QuizBank(random.Random(7))
     seen_categories = set()
-    prompts = []
+    signatures = []
     categories = []
     for i in range(120):
         boss = i % 10 == 9
         q = bank.next_question(boss=boss)
         seen_categories.add(q["category"])
         categories.append(q["category"])
-        prompts.append(q["prompt"])
+        signatures.append(bank._signature(q))
         assert len(q["options"]) == 4, q
         assert len(set(q["options"])) == 4, q
         assert 0 <= q["answer"] < 4, q
@@ -190,17 +199,22 @@ def test_bank_generates_valid_varied_questions():
         assert q["explanation"], q
         if q["image"] is not None:
             assert q["image"].startswith("<svg"), q["category"]
+        if q.get("option_images"):
+            assert len(q["option_images"]) == 4, q["category"]
+            assert len(set(q["option_images"])) == 4, q["category"]
+            assert all(img.startswith("<svg") for img in q["option_images"])
         pub = public_question(q)
         assert "answer" not in pub
         assert "explanation" not in pub
         assert pub["prompt"] == q["prompt"]
         assert pub["options"] == q["options"]
+        assert pub["option_images"] == q.get("option_images")
     assert seen_categories == set(CATEGORIES)
     assert all(a != b for a, b in zip(categories, categories[1:]))
-    assert len(set(prompts)) > 65
-    # No prompt repeats inside any 25-question window.
-    for start in range(0, len(prompts) - 25, 5):
-        window = prompts[start : start + 25]
+    assert len(set(signatures)) > 80
+    # No question repeats inside any 25-question window.
+    for start in range(0, len(signatures) - 25, 5):
+        window = signatures[start : start + 25]
         assert len(set(window)) == len(window), (start, window)
 
 
@@ -238,6 +252,26 @@ def test_bank_boss_pool_exists_for_every_category():
             assert len(set(q["options"])) == 4
             assert 0 <= q["answer"] < 4
     assert all(item["image"] for item in bank._spatial[:3])
+
+
+def test_bank_raven_matrices_have_visual_tiles():
+    bank = QuizBank(random.Random(5))
+    for _ in range(40):
+        q = bank.next_question(boss=True, category="matrix")
+        assert q["category"] == "matrix"
+        assert q["category_label"] == "RAVEN MATRIX"
+        assert q["prompt"] and q["explanation"]
+        assert q["image"].startswith("<svg")
+        assert "matrix" in q["image"].lower()
+        assert "?" in q["image"]
+        assert len(q["option_images"]) == 4
+        assert len(set(q["option_images"])) == 4
+        assert all(img.startswith("<svg") for img in q["option_images"])
+        assert 0 <= q["answer"] < 4
+        assert q["options"][q["answer"]] == f"Tile {'ABCD'[q['answer']]}"
+        pub = public_question(q)
+        assert pub["option_images"] == q["option_images"]
+        assert "answer" not in pub
 
 
 # ------------------------------------------------------------- manager flow

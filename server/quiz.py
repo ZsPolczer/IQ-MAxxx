@@ -1,4 +1,4 @@
-"""IQ MAXXING branch: chat-answer quiz rounds, scoring, leaderboard, fake IQ.
+"""IQ MOG quiz: chat-answer quiz rounds, scoring, leaderboard, fake IQ.
 
 Viewers answer in TikTok chat with ``!1`` .. ``!4`` or ``!a`` .. ``!d``. The
 first answer from each viewer in a round counts. Rounds run automatically:
@@ -27,16 +27,14 @@ LOGGER = logging.getLogger("live.quiz")
 
 ANSWER_RE = re.compile(r"^!\s*([1-4a-dA-D])$")
 
-# (low, high, range label, band title, icon). Fictional only.
+# (low, high, range label, tier title, emoji). Fictional only.
 IQ_BANDS = (
-    (60, 79, "60–79", "Warming Up", "🌱"),
-    (80, 89, "80–89", "Getting Started", "🌤️"),
-    (90, 99, "90–99", "Solid Thinker", "💡"),
-    (100, 109, "100–109", "Sharp Mind", "⚡"),
-    (110, 119, "110–119", "Pattern Hunter", "🔍"),
-    (120, 129, "120–129", "Logic Machine", "🧠"),
-    (130, 139, "130–139", "Certified Genius", "🏆"),
-    (140, 200, "140+", "Galaxy Brain", "🌌"),
+    (60, 84, "60–84", "Warming Up", "🌱"),
+    (85, 99, "85–99", "Getting There", "🌤️"),
+    (100, 115, "100–115", "Average", "⚖️"),
+    (116, 129, "116–129", "Superior", "🚀"),
+    (130, 139, "130–139", "Gifted", "💎"),
+    (140, 200, "140+", "Genius", "⚡🧠"),
 )
 
 
@@ -146,7 +144,7 @@ class Player:
 
 
 class QuizManager:
-    """Quiz loop for the IQ MAXXING branch. Same operator API as other managers."""
+    """Quiz loop for IQ MOG. Same operator API as other managers."""
 
     def __init__(
         self,
@@ -166,7 +164,7 @@ class QuizManager:
         self.rng = rng or random.Random()
         self.bank = bank or QuizBank(self.rng)
 
-        self.question_seconds = max(0.05, float(self.cfg.get("question_seconds", 10)))
+        self.question_seconds = max(0.05, float(self.cfg.get("question_seconds", 20)))
         self.result_seconds = max(0.05, float(self.cfg.get("result_seconds", 6)))
         self.boss_every = max(0, int(self.cfg.get("boss_every", 10)))
         self.boss_multiplier = max(1, int(self.cfg.get("boss_multiplier", 2)))
@@ -193,6 +191,7 @@ class QuizManager:
         self.answers: Dict[str, dict] = {}
         self.answer_order: List[str] = []
         self.result: Optional[dict] = None
+        self.spotify_track: Optional[dict] = None
         self.deadline: Optional[float] = None
         self.started_at: float = 0.0
         self._remaining: Optional[float] = None
@@ -396,7 +395,7 @@ class QuizManager:
             "categories": [
                 {
                     "id": "quiz",
-                    "label": "IQ MAXXING",
+                    "label": "IQ MOG",
                     "emoji": "🧠",
                     "color": "#f59e0b",
                     "description": "Live chat cognitive quiz.",
@@ -423,6 +422,7 @@ class QuizManager:
             "queue_count": 0,
             "priority_count": 0,
             "music": None,
+            "spotify": dict(self.spotify_track) if self.spotify_track else None,
             "answers": {"healthy": "", "patient": self._summary_text()},
             "answers_raw": {"healthy": "", "patient": self._summary_text()},
             "explanations": {"healthy": "", "patient": ""},
@@ -437,6 +437,30 @@ class QuizManager:
         self.last_notice = text
         LOGGER.info("quiz notice: %s", text)
         await self.broadcast({"type": "notice", "text": text, "ts": time.time()})
+
+    async def set_spotify_track(self, track: Optional[dict]) -> None:
+        """Mirror the Spotify track that is currently playing on the overlay."""
+        normalized = None
+        if isinstance(track, dict) and str(track.get("title") or "").strip():
+            normalized = {
+                "source": "spotify",
+                "id": str(track.get("id") or ""),
+                "title": str(track.get("title") or "").strip(),
+                "artist": str(track.get("artist") or "").strip(),
+                "album": str(track.get("album") or "").strip(),
+                "cover": str(track.get("cover") or "").strip(),
+                "url": str(track.get("url") or "").strip(),
+            }
+
+        def track_key(item: Optional[dict]):
+            if not item:
+                return None
+            return (item.get("id"), item.get("title"), item.get("artist"))
+
+        if track_key(normalized) == track_key(self.spotify_track):
+            return
+        self.spotify_track = normalized
+        await self.broadcast({"type": "spotify", "track": normalized})
 
     # ------------------------------------------------------------------ timers
     def _cancel_timer(self) -> None:
@@ -658,11 +682,18 @@ class QuizManager:
         )
         answered = len(awards)
         correct_count = sum(1 for a in awards if a["correct"])
+        option_images = question.get("option_images") or []
+        correct_image = (
+            option_images[correct_index]
+            if 0 <= correct_index < len(option_images)
+            else None
+        )
         self.result = {
             "round_id": self.round_id,
             "correct_index": correct_index,
             "correct_label": OPTION_LETTERS[correct_index],
             "correct_text": question["options"][correct_index],
+            "correct_image": correct_image,
             "explanation": question.get("explanation", ""),
             "boss": boss,
             "answered": answered,

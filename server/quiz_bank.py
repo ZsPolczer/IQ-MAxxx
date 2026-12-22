@@ -1,11 +1,12 @@
-"""Question bank for the IQ MAXXING quiz branch.
+"""Question bank for the IQ MOG quiz.
 
-Most questions come from templates, so the stream never runs out. A small
-curated set covers logic, odd-one-out, and spatial items. Every question has
-four options; ``answer`` is the index (0-3) of the correct option.
+Most questions come from templates, so the stream never runs out. A curated
+set covers logic, odd-one-out, and spatial items, and Raven matrix puzzles are
+generated with inline SVG tiles. Every question has four options; ``answer``
+is the index (0-3) of the correct option.
 
-The IQ theme is fictional. These items are simple cognitive games, not a
-validated test.
+The IQ theme is fictional. These items are cognitive games, not a validated
+test.
 """
 
 from __future__ import annotations
@@ -19,9 +20,10 @@ OPTION_LETTERS = ("A", "B", "C", "D")
 CATEGORIES: Dict[str, Dict[str, str]] = {
     "math": {"label": "MATH", "emoji": "🧮", "color": "#60a5fa"},
     "sequence": {"label": "SEQUENCE", "emoji": "🔢", "color": "#a78bfa"},
-    "logic": {"label": "LOGIC", "emoji": "🧩", "color": "#22d3ee"},
+    "logic": {"label": "LOGIC", "emoji": "🧠", "color": "#22d3ee"},
     "odd": {"label": "ODD ONE OUT", "emoji": "👁️", "color": "#f59e0b"},
     "spatial": {"label": "SPATIAL", "emoji": "📐", "color": "#34d399"},
+    "matrix": {"label": "RAVEN MATRIX", "emoji": "🧩", "color": "#f472b6"},
 }
 
 
@@ -82,107 +84,144 @@ def _seq_prompt(terms: Sequence[int]) -> str:
 
 # ------------------------------------------------------------- math generators
 def _gen_add2(rng: random.Random) -> dict:
-    a = rng.randint(12, 89)
-    b = rng.randint(11, 79)
+    a = rng.randint(27, 98)
+    b = rng.randint(24, 89)
     total = a + b
     return _mc(
-        rng, f"{a} + {b} = ?", total, _num_distractors(total, rng, 7),
+        rng, f"{a} + {b} = ?", total, _num_distractors(total, rng, 11),
         f"{a} + {b} = {total}.",
     )
 
 
 def _gen_sub2(rng: random.Random) -> dict:
-    a = rng.randint(35, 99)
-    b = rng.randint(12, a - 10)
+    a = rng.randint(52, 148)
+    b = rng.randint(24, a - 17)
     diff = a - b
     return _mc(
-        rng, f"{a} − {b} = ?", diff, _num_distractors(diff, rng, 7),
+        rng, f"{a} − {b} = ?", diff, _num_distractors(diff, rng, 11),
         f"{a} − {b} = {diff}.",
     )
 
 
 def _gen_mul(rng: random.Random) -> dict:
-    a = rng.randint(3, 12)
-    b = rng.randint(3, 12)
+    a = rng.randint(13, 29)
+    b = rng.randint(4, 9)
     prod = a * b
     return _mc(
-        rng, f"{a} × {b} = ?", prod, _num_distractors(prod, rng, 6),
+        rng, f"{a} × {b} = ?", prod, _num_distractors(prod, rng, 9),
         f"{a} × {b} = {prod}.",
     )
 
 
 def _gen_div(rng: random.Random) -> dict:
-    b = rng.randint(3, 12)
-    q = rng.randint(3, 12)
+    b = rng.randint(6, 12)
+    q = rng.randint(8, 19)
     a = b * q
     return _mc(
-        rng, f"{a} ÷ {b} = ?", q, _num_distractors(q, rng, 5),
+        rng, f"{a} ÷ {b} = ?", q, _num_distractors(q, rng, 6),
         f"{a} ÷ {b} = {q}.",
     )
 
 
 def _gen_missing(rng: random.Random) -> dict:
-    a = rng.randint(8, 45)
-    x = rng.randint(7, 49)
+    a = rng.randint(24, 78)
+    x = rng.randint(26, 89)
     total = a + x
     return _mc(
-        rng, f"{a} + ? = {total}", x, _num_distractors(x, rng, 7),
+        rng, f"{a} + ? = {total}", x, _num_distractors(x, rng, 10),
         f"{total} − {a} = {x}.",
     )
 
 
 def _gen_percent(rng: random.Random) -> dict:
-    percent = rng.choice([10, 20, 25, 50, 75])
-    base = rng.choice([20, 40, 60, 80, 120, 160, 200])
+    percent = rng.choice([15, 20, 25, 35, 40, 45, 55, 60, 65, 75, 85])
+    base = rng.choice([40, 60, 80, 120, 160, 200, 240, 280, 320])
     value = base * percent // 100
     return _mc(
         rng, f"What is {percent}% of {base}?", value,
-        _num_distractors(value, rng, 5), f"{percent}% of {base} = {value}.",
+        _num_distractors(value, rng, 14), f"{percent}% of {base} = {value}.",
     )
 
 
 def _gen_average(rng: random.Random) -> dict:
-    avg = rng.randint(8, 30)
-    d1 = rng.randint(2, 9)
-    d2 = rng.randint(2, 9)
-    nums = [avg - d1, avg + d2, avg + d1 - d2]
-    if any(n < 1 for n in nums) or len(set(nums)) < 2:
-        nums = [avg - 2, avg, avg + 2]
+    avg = rng.randint(14, 48)
+    d1 = rng.randint(3, 11)
+    d2 = rng.randint(3, 12)
+    nums = [avg + d1, avg - d2, avg + (d2 - d1)]
+    if min(nums) < 1 or len(set(nums)) < 3:
+        nums = [avg - 7, avg + 2, avg + 5]
     rng.shuffle(nums)
     total = sum(nums)
     return _mc(
         rng,
         f"What is the average of {nums[0]}, {nums[1]}, and {nums[2]}?",
         avg,
-        _num_distractors(avg, rng, 5),
+        _num_distractors(avg, rng, 7),
         f"The numbers add up to {total}. {total} ÷ 3 = {avg}.",
     )
 
 
 def _gen_power(rng: random.Random) -> dict:
-    a = rng.randint(4, 15)
+    a = rng.randint(13, 25)
     sq = a * a
     return _mc(
-        rng, f"What is {a}² ?", sq, _num_distractors(sq, rng, 14),
+        rng, f"What is {a}² ?", sq, _num_distractors(sq, rng, 18),
         f"{a} × {a} = {sq}.",
     )
 
 
+def _gen_cube(rng: random.Random) -> dict:
+    a = rng.randint(3, 8)
+    cube = a * a * a
+    return _mc(
+        rng, f"What is {a}³ ?", cube, _num_distractors(cube, rng, 18),
+        f"{a} × {a} × {a} = {cube}.",
+    )
+
+
 def _gen_twostep(rng: random.Random) -> dict:
-    a = rng.randint(3, 9)
-    b = rng.randint(3, 9)
-    c = rng.randint(4, 25)
+    a = rng.randint(12, 29)
+    b = rng.randint(4, 9)
+    c = rng.randint(17, 69)
     total = a * b + c
     return _mc(
-        rng, f"{a} × {b} + {c} = ?", total, _num_distractors(total, rng, 8),
+        rng, f"{a} × {b} + {c} = ?", total, _num_distractors(total, rng, 12),
         f"{a} × {b} = {a * b}. {a * b} + {c} = {total}.",
+    )
+
+
+def _gen_linear(rng: random.Random) -> dict:
+    a = rng.randint(3, 9)
+    x = rng.randint(3, 12)
+    b = rng.randint(5, 39)
+    total = a * x + b
+    return _mc(
+        rng,
+        f"If {a}x + {b} = {total}, what is x?",
+        x,
+        [x + 1, x - 1, x + 2],
+        f"{a}x = {total} − {b} = {a * x}, so x = {x}.",
+    )
+
+
+def _gen_fraction(rng: random.Random) -> dict:
+    den = rng.choice([3, 4, 5, 6, 8])
+    num = rng.randint(2, den - 1)
+    whole = den * rng.randint(6, 18)
+    value = whole * num // den
+    return _mc(
+        rng,
+        f"What is {num}/{den} of {whole}?",
+        value,
+        [value + 1, value - 1, value + num],
+        f"{whole} ÷ {den} = {whole // den}. {whole // den} × {num} = {value}.",
     )
 
 
 # --------------------------------------------------------- sequence generators
 def _gen_arith(rng: random.Random) -> dict:
-    start = rng.randint(1, 15)
-    step = rng.randint(2, 12)
+    start = rng.randint(4, 24)
+    step = rng.randint(6, 17)
     terms = [start + step * i for i in range(5)]
     nxt = terms[-1] + step
     return _mc(
@@ -192,82 +231,140 @@ def _gen_arith(rng: random.Random) -> dict:
 
 
 def _gen_geo(rng: random.Random) -> dict:
-    start = rng.randint(1, 5)
+    start = rng.randint(2, 6)
     ratio = rng.choice([2, 3, 4])
     terms = [start * ratio ** i for i in range(4)]
     nxt = terms[-1] * ratio
+    spread = max(12, nxt // 25)
     return _mc(
-        rng, _seq_prompt(terms), nxt, _num_distractors(nxt, rng, 10),
+        rng, _seq_prompt(terms), nxt, _num_distractors(nxt, rng, spread),
         f"Each step multiplies by {ratio}.",
     )
 
 
 def _gen_alternating(rng: random.Random) -> dict:
-    start = rng.randint(6, 20)
-    up = rng.randint(4, 9)
-    down = rng.randint(1, up - 1)
+    start = rng.randint(12, 30)
+    up = rng.randint(7, 14)
+    down = rng.randint(2, up - 2)
     terms = [start]
     for i in range(4):
         terms.append(terms[-1] + (up if i % 2 == 0 else -down))
     nxt = terms[-1] + up
     return _mc(
-        rng, _seq_prompt(terms), nxt, _num_distractors(nxt, rng, 6),
+        rng, _seq_prompt(terms), nxt, _num_distractors(nxt, rng, 8),
         f"The pattern alternates: +{up}, −{down}.",
     )
 
 
 def _gen_squares(rng: random.Random) -> dict:
-    n = rng.randint(2, 7)
+    n = rng.randint(3, 10)
     terms = [(n + i) ** 2 for i in range(4)]
     nxt = (n + 4) ** 2
+    spread = max(12, nxt // 12)
     return _mc(
-        rng, _seq_prompt(terms), nxt, _num_distractors(nxt, rng, 12),
+        rng, _seq_prompt(terms), nxt, _num_distractors(nxt, rng, spread),
         f"These are square numbers: {n}², {n + 1}², {n + 2}², {n + 3}², {n + 4}².",
     )
 
 
 def _gen_incr(rng: random.Random) -> dict:
-    start = rng.randint(2, 10)
-    d0 = rng.randint(2, 5)
+    start = rng.randint(4, 16)
+    d0 = rng.randint(3, 8)
     terms = [start]
     for step in range(d0, d0 + 4):
         terms.append(terms[-1] + step)
     nxt = terms[-1] + (d0 + 4)
     return _mc(
-        rng, _seq_prompt(terms), nxt, _num_distractors(nxt, rng, 8),
+        rng, _seq_prompt(terms), nxt, _num_distractors(nxt, rng, 12),
         f"The steps grow: +{d0}, +{d0 + 1}, +{d0 + 2}, +{d0 + 3}, +{d0 + 4}.",
     )
 
 
 def _gen_fib(rng: random.Random) -> dict:
-    a = rng.randint(1, 5)
-    b = rng.randint(a, 7)
+    a = rng.randint(2, 8)
+    b = rng.randint(a + 1, 15)
     terms = [a, b]
     for _ in range(3):
         terms.append(terms[-1] + terms[-2])
     nxt = terms[-1] + terms[-2]
+    spread = max(10, nxt // 12)
     return _mc(
-        rng, _seq_prompt(terms), nxt, _num_distractors(nxt, rng, 9),
+        rng, _seq_prompt(terms), nxt, _num_distractors(nxt, rng, spread),
         "Each term is the sum of the two before it.",
     )
 
 
 def _gen_double_plus(rng: random.Random) -> dict:
-    x = rng.randint(2, 6)
+    x = rng.randint(3, 9)
     terms = [x]
     for _ in range(3):
         terms.append(terms[-1] * 2 + 1)
     nxt = terms[-1] * 2 + 1
     return _mc(
-        rng, _seq_prompt(terms), nxt, _num_distractors(nxt, rng, 12),
+        rng, _seq_prompt(terms), nxt, _num_distractors(nxt, rng, 18),
         "Each term is double the one before, plus 1.",
     )
 
 
-MATH_EASY = [_gen_add2, _gen_sub2, _gen_mul, _gen_div, _gen_missing]
-MATH_HARD = [_gen_percent, _gen_average, _gen_power, _gen_twostep]
-SEQ_EASY = [_gen_arith, _gen_geo, _gen_alternating]
-SEQ_HARD = [_gen_squares, _gen_incr, _gen_fib, _gen_double_plus]
+def _gen_quadratic(rng: random.Random) -> dict:
+    start = rng.randint(2, 7)
+    terms = [(start + i) * (start + i + 1) for i in range(4)]
+    nxt = (start + 4) * (start + 5)
+    return _mc(
+        rng, _seq_prompt(terms), nxt, _num_distractors(nxt, rng, 16),
+        "Each term is n × (n + 1) for n = "
+        f"{start}, {start + 1}, {start + 2}, {start + 3}, {start + 4}.",
+    )
+
+
+def _gen_interleave(rng: random.Random) -> dict:
+    a0 = rng.randint(3, 12)
+    da = rng.randint(3, 8)
+    db = rng.randint(4, 10)
+    b0 = a0 + rng.randint(6, 14)
+    terms = [a0, b0]
+    a, b = a0, b0
+    for _ in range(2):
+        a += da
+        terms.append(a)
+        b += db
+        terms.append(b)
+    nxt = a + da
+    return _mc(
+        rng, _seq_prompt(terms), nxt, _num_distractors(nxt, rng, 10),
+        f"The sequence alternates two rules: add {da} on odd places and add {db} "
+        f"on even places. The next term is {nxt}.",
+    )
+
+
+def _gen_triple_minus(rng: random.Random) -> dict:
+    x = rng.randint(2, 7)
+    terms = [x]
+    for _ in range(3):
+        terms.append(terms[-1] * 3 - 1)
+    nxt = terms[-1] * 3 - 1
+    return _mc(
+        rng, _seq_prompt(terms), nxt, _num_distractors(nxt, rng, max(18, nxt // 8)),
+        "Each term is triple the one before, minus 1.",
+    )
+
+
+MATH_EASY = [
+    _gen_add2, _gen_sub2, _gen_mul, _gen_div, _gen_missing,
+    _gen_percent, _gen_average, _gen_linear, _gen_fraction,
+]
+MATH_HARD = [
+    _gen_percent, _gen_average, _gen_power, _gen_cube, _gen_twostep,
+    _gen_linear, _gen_fraction,
+]
+SEQ_EASY = [
+    _gen_arith, _gen_geo, _gen_alternating, _gen_squares, _gen_incr,
+    _gen_interleave,
+]
+SEQ_HARD = [
+    _gen_squares, _gen_incr, _gen_fib, _gen_double_plus, _gen_quadratic,
+    _gen_triple_minus, _gen_interleave,
+]
 
 
 # ------------------------------------------------------------------ SVG figures
@@ -354,6 +451,322 @@ def _triangle_figure() -> str:
         '<path d="M160,18 L160,124" stroke="#38bdf8"/>',
     ]
     return _svg("".join(parts), 150)
+
+
+# ------------------------------------------------------------ Raven matrices
+MATRIX_SHAPES = ("circle", "square", "triangle", "diamond", "hexagon", "plus")
+MATRIX_COLORS = ("#38bdf8", "#a78bfa", "#f472b6", "#fbbf24", "#34d399", "#fb7185")
+MATRIX_STYLES = ("solid", "ring", "soft")
+MATRIX_PROMPTS = (
+    "Which tile completes the matrix?",
+    "Find the missing tile in the pattern.",
+    "Which option fits the empty cell?",
+    "Complete the 3×3 pattern.",
+)
+
+
+def _matrix_paint(color: str, style: str, width: int = 5) -> str:
+    if style == "solid":
+        return (
+            f'fill="{color}" stroke="{color}" stroke-width="{width}" '
+            'stroke-linejoin="round" stroke-linecap="round"'
+        )
+    if style == "ring":
+        return (
+            f'fill="none" stroke="{color}" stroke-width="{width + 1}" '
+            'stroke-linejoin="round" stroke-linecap="round"'
+        )
+    return (
+        f'fill="{color}" fill-opacity="0.45" stroke="{color}" '
+        f'stroke-width="{width}" stroke-linejoin="round" stroke-linecap="round"'
+    )
+
+
+def _shape_markup(shape: str, cx: float, cy: float, r: float, paint: str) -> str:
+    if shape == "circle":
+        return f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" {paint}/>'
+    if shape == "square":
+        s = r * 0.86
+        return (
+            f'<rect x="{cx - s:.1f}" y="{cy - s:.1f}" width="{2 * s:.1f}" '
+            f'height="{2 * s:.1f}" rx="{r * 0.18:.1f}" {paint}/>'
+        )
+    if shape == "triangle":
+        return (
+            f'<path d="M{cx:.1f},{cy - r:.1f} L{cx + r * 0.92:.1f},'
+            f'{cy + r * 0.76:.1f} L{cx - r * 0.92:.1f},{cy + r * 0.76:.1f} Z" {paint}/>'
+        )
+    if shape == "diamond":
+        return (
+            f'<path d="M{cx:.1f},{cy - r:.1f} L{cx + r:.1f},{cy:.1f} '
+            f'L{cx:.1f},{cy + r:.1f} L{cx - r:.1f},{cy:.1f} Z" {paint}/>'
+        )
+    if shape == "hexagon":
+        points = [
+            (1, 0), (0.5, -0.866), (-0.5, -0.866),
+            (-1, 0), (-0.5, 0.866), (0.5, 0.866),
+        ]
+        pts = " ".join(f"{cx + px * r:.1f},{cy + py * r:.1f}" for px, py in points)
+        return f'<polygon points="{pts}" {paint}/>'
+    # plus sign
+    k = 0.34 * r
+    return (
+        f'<path d="M{cx - k:.1f},{cy - r:.1f} H{cx + k:.1f} V{cy - k:.1f} '
+        f'H{cx + r:.1f} V{cy + k:.1f} H{cx + k:.1f} V{cy + r:.1f} '
+        f'H{cx - k:.1f} V{cy + k:.1f} H{cx - r:.1f} V{cy - k:.1f} '
+        f'H{cx - k:.1f} Z" {paint}/>'
+    )
+
+
+def _matrix_inner(spec: dict, cx: float, cy: float, r: float) -> str:
+    kind = spec.get("kind", "shape")
+    color = spec.get("color", "#38bdf8")
+    style = spec.get("style", "solid")
+    if kind == "shape":
+        return _shape_markup(spec["shape"], cx, cy, r, _matrix_paint(color, style))
+    if kind == "arrow":
+        deg = spec.get("rotate", 0)
+        paint = _matrix_paint(color, style, 4)
+        return (
+            f'<g transform="translate({cx:.1f},{cy:.1f}) rotate({deg})">'
+            f'<path d="M0,{-r:.1f} L{r * 0.64:.1f},{-r * 0.06:.1f} '
+            f'L{r * 0.26:.1f},{-r * 0.06:.1f} L{r * 0.26:.1f},{r * 0.9:.1f} '
+            f'L{-r * 0.26:.1f},{r * 0.9:.1f} L{-r * 0.26:.1f},{-r * 0.06:.1f} '
+            f'L{-r * 0.64:.1f},{-r * 0.06:.1f} Z" {paint}/></g>'
+        )
+    if kind == "shape_dots":
+        paint = _matrix_paint(color, "ring", 4)
+        parts = [_shape_markup(spec["shape"], cx, cy - r * 0.3, r * 0.62, paint)]
+        dots = max(1, min(3, int(spec.get("dots", 1))))
+        dot_r = max(2.6, r * 0.145)
+        gap = r * 0.44
+        row_y = cy + r * 0.68
+        start_x = cx - gap * (dots - 1) / 2
+        for i in range(dots):
+            parts.append(
+                f'<circle cx="{start_x + gap * i:.1f}" cy="{row_y:.1f}" '
+                f'r="{dot_r:.1f}" fill="{color}"/>'
+            )
+        return "".join(parts)
+    if kind == "size":
+        scale = float(spec.get("scale", 1.0))
+        return _shape_markup(
+            spec["shape"], cx, cy, r * scale, _matrix_paint(color, style)
+        )
+    return ""
+
+
+def _matrix_figure(cells: Sequence[Sequence[Optional[dict]]]) -> str:
+    cell = 72
+    gap = 10
+    x0 = (320 - (3 * cell + 2 * gap)) // 2
+    y0 = 8
+    parts: List[str] = []
+    for r, row in enumerate(cells):
+        for c, spec in enumerate(row):
+            x = x0 + c * (cell + gap)
+            y = y0 + r * (cell + gap)
+            if spec is None:
+                parts.append(
+                    f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="15" '
+                    'fill="#0d1730" stroke="#f59e0b" stroke-width="3" '
+                    'stroke-dasharray="7 6"/>'
+                )
+                parts.append(
+                    f'<text x="{x + cell / 2}" y="{y + cell / 2 + 14}" '
+                    'text-anchor="middle" font-family="Sora, Segoe UI, Arial, sans-serif" '
+                    'font-size="38" font-weight="800" fill="#fbbf24">?</text>'
+                )
+            else:
+                parts.append(
+                    f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="15" '
+                    'fill="#0a142b" stroke="#2b3f6b" stroke-width="2"/>'
+                )
+                parts.append(_matrix_inner(spec, x + cell / 2, y + cell / 2, 20))
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 252" '
+        'role="img" aria-label="3 by 3 matrix puzzle with one missing tile">'
+        + "".join(parts)
+        + "</svg>"
+    )
+
+
+def _matrix_option_svg(spec: dict, label: str = "") -> str:
+    aria = f"Answer tile {label}" if label else "Answer tile"
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" '
+        f'role="img" aria-label="{aria}">'
+        '<rect x="3" y="3" width="94" height="94" rx="19" fill="#0a142b" '
+        'stroke="#2f4575" stroke-width="2"/>'
+        + _matrix_inner(spec, 50, 50, 26)
+        + "</svg>"
+    )
+
+
+def _matrix_question(
+    rng: random.Random,
+    cells: Sequence[Sequence[Optional[dict]]],
+    correct: dict,
+    distractors: Sequence[dict],
+    explanation: str,
+) -> dict:
+    labelled = [("correct", correct)] + [
+        (f"d{i}", item) for i, item in enumerate(distractors)
+    ]
+    rng.shuffle(labelled)
+    answer = next(i for i, (tag, _) in enumerate(labelled) if tag == "correct")
+    option_images = [
+        _matrix_option_svg(spec, OPTION_LETTERS[i])
+        for i, (_, spec) in enumerate(labelled)
+    ]
+    return {
+        "prompt": rng.choice(MATRIX_PROMPTS),
+        "options": [f"Tile {OPTION_LETTERS[i]}" for i in range(4)],
+        "answer": answer,
+        "explanation": explanation,
+        "image": _matrix_figure(cells),
+        "option_images": option_images,
+    }
+
+
+def _gen_raven_matrix(rng: random.Random) -> dict:
+    """Build a 3x3 Raven-style matrix with four visual answer tiles."""
+    kind = rng.choice(("shape_style", "shape_dots", "arrow", "size_style"))
+    color = rng.choice(MATRIX_COLORS)
+
+    if kind == "shape_style":
+        shapes = rng.sample(MATRIX_SHAPES, 3)
+        cells: List[List[Optional[dict]]] = []
+        for r in range(3):
+            row: List[Optional[dict]] = []
+            for c in range(3):
+                if r == 2 and c == 2:
+                    row.append(None)
+                    continue
+                row.append(
+                    {
+                        "kind": "shape",
+                        "shape": shapes[(r + c) % 3],
+                        "color": color,
+                        "style": MATRIX_STYLES[r],
+                    }
+                )
+            cells.append(row)
+        correct = {
+            "kind": "shape", "shape": shapes[1], "color": color, "style": "soft"
+        }
+        distractors = [
+            {"kind": "shape", "shape": shapes[0], "color": color, "style": "soft"},
+            {"kind": "shape", "shape": shapes[2], "color": color, "style": "soft"},
+            {"kind": "shape", "shape": shapes[1], "color": color, "style": "solid"},
+        ]
+        explanation = (
+            "Each row and column has all three shapes once. "
+            "The style changes down the rows: solid, outline, soft. "
+            "The missing tile is the soft shape that fits the last row and column."
+        )
+        return _matrix_question(rng, cells, correct, distractors, explanation)
+
+    if kind == "shape_dots":
+        shapes = rng.sample(MATRIX_SHAPES, 3)
+        cells = []
+        for r in range(3):
+            row = []
+            for c in range(3):
+                if r == 2 and c == 2:
+                    row.append(None)
+                    continue
+                row.append(
+                    {
+                        "kind": "shape_dots",
+                        "shape": shapes[(r + c) % 3],
+                        "color": color,
+                        "dots": ((r + 2 * c) % 3) + 1,
+                    }
+                )
+            cells.append(row)
+        correct = {
+            "kind": "shape_dots", "shape": shapes[1], "color": color, "dots": 1
+        }
+        distractors = [
+            {"kind": "shape_dots", "shape": shapes[1], "color": color, "dots": 2},
+            {"kind": "shape_dots", "shape": shapes[1], "color": color, "dots": 3},
+            {"kind": "shape_dots", "shape": shapes[0], "color": color, "dots": 1},
+        ]
+        explanation = (
+            "Each row and column has all three shapes once, and the dots show "
+            "1, 2, and 3 once. The missing tile has the right shape and 1 dot."
+        )
+        return _matrix_question(rng, cells, correct, distractors, explanation)
+
+    if kind == "arrow":
+        base = rng.choice((0, 90, 180, 270))
+        cells = []
+        for r in range(3):
+            row = []
+            for c in range(3):
+                if r == 2 and c == 2:
+                    row.append(None)
+                    continue
+                row.append(
+                    {
+                        "kind": "arrow",
+                        "color": color,
+                        "style": MATRIX_STYLES[r],
+                        "rotate": (base + (r + c) * 90) % 360,
+                    }
+                )
+            cells.append(row)
+        correct = {"kind": "arrow", "color": color, "style": "soft", "rotate": base}
+        distractors = [
+            {
+                "kind": "arrow",
+                "color": color,
+                "style": "soft",
+                "rotate": (base + step * 90) % 360,
+            }
+            for step in (1, 2, 3)
+        ]
+        explanation = (
+            "The arrow turns 90° clockwise from left to right and from top to bottom. "
+            "The style changes down the rows: solid, outline, soft. "
+            "The missing tile is the soft arrow with the starting direction."
+        )
+        return _matrix_question(rng, cells, correct, distractors, explanation)
+
+    # size_style: shapes grow left to right; style changes down the rows.
+    shape = rng.choice(MATRIX_SHAPES)
+    scales = (0.58, 0.78, 1.0)
+    cells = []
+    for r in range(3):
+        row = []
+        for c in range(3):
+            if r == 2 and c == 2:
+                row.append(None)
+                continue
+            row.append(
+                {
+                    "kind": "size",
+                    "shape": shape,
+                    "color": color,
+                    "style": MATRIX_STYLES[r],
+                    "scale": scales[c],
+                }
+            )
+        cells.append(row)
+    correct = {
+        "kind": "size", "shape": shape, "color": color, "style": "soft", "scale": 1.0
+    }
+    distractors = [
+        {"kind": "size", "shape": shape, "color": color, "style": "soft", "scale": 0.58},
+        {"kind": "size", "shape": shape, "color": color, "style": "soft", "scale": 0.78},
+        {"kind": "size", "shape": shape, "color": color, "style": "solid", "scale": 1.0},
+    ]
+    explanation = (
+        "The shape grows from left to right. The style changes down the rows: "
+        "solid, outline, soft. The missing tile is the large soft shape."
+    )
+    return _matrix_question(rng, cells, correct, distractors, explanation)
 
 
 # --------------------------------------------------------------- curated items
@@ -454,6 +867,34 @@ LOGIC_ITEMS: List[dict] = [
         "explanation": "After 7 nights it is at 7 m. On day 8 it climbs 3 m and reaches 10 m.",
         "hard": True,
     },
+    {
+        "prompt": "Today is Thursday. What day of the week will it be 100 days from now?",
+        "correct": "Saturday",
+        "distractors": ["Friday", "Sunday", "Monday"],
+        "explanation": "100 = 14 × 7 + 2. Two days after Thursday is Saturday.",
+        "hard": True,
+    },
+    {
+        "prompt": "If 3 cats catch 3 mice in 3 minutes, how many cats catch 9 mice in 9 minutes?",
+        "correct": "3",
+        "distractors": ["9", "6", "12"],
+        "explanation": "Each cat catches 1 mouse in 3 minutes. In 9 minutes each cat catches 3 mice, so 3 cats catch 9 mice.",
+        "hard": True,
+    },
+    {
+        "prompt": "A father is 4 times as old as his son. In 20 years, he will be twice as old as his son. How old is the son now?",
+        "correct": "10",
+        "distractors": ["8", "12", "15"],
+        "explanation": "If the son is 10, the father is 40. In 20 years they are 30 and 60: the father is twice as old.",
+        "hard": True,
+    },
+    {
+        "prompt": "How many times does the digit 9 appear in the numbers from 1 to 100?",
+        "correct": "20",
+        "distractors": ["18", "19", "21"],
+        "explanation": "It appears 10 times in the ones place and 10 times in the tens place. 99 has two 9s, so the total is 20.",
+        "hard": True,
+    },
 ]
 
 ODD_ITEMS: List[dict] = [
@@ -525,6 +966,27 @@ ODD_ITEMS: List[dict] = [
         "correct": "110",
         "distractors": ["64", "81", "100"],
         "explanation": "64, 81, and 100 are square numbers. 110 is not.",
+        "hard": True,
+    },
+    {
+        "prompt": "Which number does not belong? 8, 27, 64, 100",
+        "correct": "100",
+        "distractors": ["8", "27", "64"],
+        "explanation": "8 = 2³, 27 = 3³, 64 = 4³. 100 is not a cube number.",
+        "hard": True,
+    },
+    {
+        "prompt": "Which number does not belong? 121, 144, 169, 150",
+        "correct": "150",
+        "distractors": ["121", "144", "169"],
+        "explanation": "121 = 11², 144 = 12², 169 = 13². 150 is not a square number.",
+        "hard": True,
+    },
+    {
+        "prompt": "Which one is the odd one out? Mercury, Venus, Earth, Titan",
+        "correct": "Titan",
+        "distractors": ["Mercury", "Venus", "Earth"],
+        "explanation": "Titan is a moon of Saturn. The others are planets.",
         "hard": True,
     },
 ]
@@ -629,6 +1091,27 @@ SPATIAL_ITEMS: List[dict] = [
         ),
         "hard": True,
     },
+    {
+        "prompt": "A cube is painted on all faces, then cut into 64 equal small cubes. How many small cubes have exactly 2 painted faces?",
+        "correct": "24",
+        "distractors": ["16", "32", "8"],
+        "explanation": "There are 12 edges. Each edge has 2 middle cubes: 12 × 2 = 24.",
+        "hard": True,
+    },
+    {
+        "prompt": "How many squares of all sizes are in a 4×4 grid?",
+        "correct": "30",
+        "distractors": ["16", "20", "25"],
+        "explanation": "16 of size 1×1, 9 of size 2×2, 4 of size 3×3, and 1 of size 4×4: 16 + 9 + 4 + 1 = 30.",
+        "hard": True,
+    },
+    {
+        "prompt": "The minute hand of a clock moves how many degrees in 20 minutes?",
+        "correct": "120°",
+        "distractors": ["60°", "90°", "150°"],
+        "explanation": "20 minutes is one third of an hour. 360 ÷ 3 = 120.",
+        "hard": True,
+    },
 ]
 
 
@@ -666,6 +1149,9 @@ def public_question(question: Optional[dict]) -> Optional[dict]:
         "text": question["prompt"],
         "options": list(question["options"]),
         "image": question.get("image"),
+        "option_images": list(question["option_images"])
+        if question.get("option_images")
+        else None,
         "boss": bool(question.get("boss")),
         "hard": bool(question.get("hard")),
     }
@@ -704,24 +1190,44 @@ class QuizBank:
         if category == "sequence":
             pool = SEQ_HARD if boss else SEQ_EASY
             return dict(self.rng.choice(pool)(self.rng))
+        if category == "matrix":
+            return _gen_raven_matrix(self.rng)
         curated = {
             "logic": self._logic,
             "odd": self._odd,
             "spatial": self._spatial,
         }[category]
-        pool = [item for item in curated if item["hard"] == boss]
-        if not pool:
+        hard_pool = [item for item in curated if item["hard"]]
+        if boss and hard_pool:
+            pool = hard_pool
+        elif hard_pool and self.rng.random() < 0.75:
+            # Most regular rounds use the harder items; easier ones add variety.
+            pool = hard_pool
+        else:
             pool = curated
         return dict(self.rng.choice(pool))
+
+    @staticmethod
+    def _signature(question: dict) -> str:
+        images = question.get("option_images") or []
+        return "\x1f".join(
+            [
+                str(question.get("prompt", "")),
+                str(question.get("image") or ""),
+                *sorted(str(img) for img in images),
+            ]
+        )
 
     def next_question(
         self, boss: bool = False, category: Optional[str] = None
     ) -> dict:
         cat = category if category in CATEGORIES else self._next_category()
         question: dict = {}
+        sig = ""
         for _ in range(200):
             question = self._pick(cat, boss)
-            if question["prompt"] not in self._recent:
+            sig = self._signature(question)
+            if sig not in self._recent:
                 break
         self._seq += 1
         info = CATEGORIES[cat]
@@ -733,6 +1239,7 @@ class QuizBank:
         question["boss"] = bool(boss)
         question["hard"] = bool(question.get("hard", boss))
         question.setdefault("image", None)
+        question.setdefault("option_images", None)
         question.setdefault("explanation", "")
-        self._recent.append(question["prompt"])
+        self._recent.append(self._signature(question))
         return question
